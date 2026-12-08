@@ -23,7 +23,48 @@
   :focus-visible { outline:3px solid #cc6600; outline-offset:2px; }
   @keyframes v10pulse { 0%,100% { opacity:1 } 50% { opacity:.35 } }
   @keyframes v10float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-10px) } }
-  @media (max-width:1100px) { .v10nav { display:none !important; } .v10two { grid-template-columns:minmax(0,1fr) !important; } }
+  @media (max-width:1100px) { .v10nav { display:none !important; } .v10two { grid-template-columns:minmax(0,1fr) !important; } .v10chaptext { padding:0 32px 36px !important; } }
+  /* Phone layout */
+  @media (max-width:760px) {
+    .m-px { padding-left:20px !important; padding-right:20px !important; }
+    .m-py { padding-top:64px !important; padding-bottom:64px !important; }
+    .m-1 { grid-template-columns:minmax(0,1fr) !important; }
+    .m-2 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .m-3 { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+    .m-hide { display:none !important; }
+    .v10two { gap:40px !important; }
+    .v10bar { height:64px !important; gap:12px !important; }
+    .v10logo { height:34px !important; }
+    .v10hero { padding-top:48px !important; padding-bottom:40px !important; }
+    .v10collage { height:400px !important; }
+    .v10c1 { height:320px !important; top:20px !important; }
+    .v10c2 { height:180px !important; }
+    .v10c3 { height:170px !important; }
+    .v10f1 { left:-8px !important; bottom:auto !important; top:220px !important; }
+    .v10f2 { right:auto !important; left:12% !important; top:auto !important; bottom:-12px !important; }
+    .v10nl { padding:24px 20px !important; }
+    .v10nl form { width:100%; }
+    .v10email { width:100% !important; }
+    .v10ideaimg { height:300px !important; }
+    .v10card { padding:26px 22px !important; }
+    .v10years { margin:0 4px !important; }
+    .v10years button > span:last-child { font-size:18px !important; }
+    .v10chapimg { height:220px !important; }
+    .v10chaptext { padding:0 22px 28px !important; }
+    .v10inq { padding:24px 20px !important; }
+    .v10logowall { margin-top:56px !important; }
+    .v10logos { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    .v10logos > a { height:96px !important; }
+    .v10newsrow { grid-template-columns:minmax(0,1fr) !important; gap:10px !important; }
+    .v10newsrow > :last-child { display:none !important; }
+    .v10search { min-width:0 !important; width:100% !important; }
+    .v10rescat { height:120px !important; }
+    .v10rescat > span:last-child { flex-direction:column; align-items:flex-start !important; gap:2px; left:14px !important; right:14px !important; bottom:12px !important; }
+    .v10rescat > span:last-child > span:first-child { font-size:20px !important; }
+    .v10foot { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:32px 20px !important; }
+    .v10foot > :first-child { grid-column:1 / -1; }
+  }
+  @media (max-width:480px) { .s-hide { display:none !important; } }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 </helmet>
@@ -32,18 +73,18 @@
 
   <!-- Breaking news bar (Alliance for Rights & Recovery) -->
   <div style="background:#3c3b3b;color:#fff">
-    <div style="max-width:1400px;margin:0 auto;padding:10px 48px;display:flex;align-items:center;gap:18px;font-size:14px">
+    <div class="m-px" style="max-width:1400px;margin:0 auto;padding:10px 48px;display:flex;align-items:center;gap:18px;font-size:14px">
       <span style="display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#131313;background:#cc6600;padding:5px 10px;border-radius:4px;flex-shrink:0"><span style="width:7px;height:7px;border-radius:50%;background:#131313;animation:v10pulse 1.6s infinite"></span>Breaking</span>
       <a ref="{{ tickRef }}" href="#news" style="color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" style-hover="color:#abcb3a">{{ breaking }}</a>
-      <a href="#events" style="color:#e0e0e0;flex-shrink:0;white-space:nowrap" style-hover="color:#abcb3a">Next up: Annual Conference, May 2027 →</a>
+      <a href="#events" class="m-hide" style="color:#e0e0e0;flex-shrink:0;white-space:nowrap" style-hover="color:#abcb3a">Next up: Annual Conference, May 2027 →</a>
     </div>
   </div>
 
   <!-- Header with image mega-menu (Urban Pathways) -->
   <header onMouseLeave="{{ closeMega }}" style="position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e5e5e5">
-    <div style="max-width:1400px;margin:0 auto;padding:0 48px;height:76px;display:flex;align-items:center;gap:32px">
+    <div class="m-px v10bar" style="max-width:1400px;margin:0 auto;padding:0 48px;height:76px;display:flex;align-items:center;gap:32px">
       <a href="#" style="display:flex;align-items:center;flex-shrink:0">
-        <img src="./shnny-logo.png" alt="The Network — Supportive Housing Network of New York" style="height:40px;width:auto;display:block">
+        <img class="v10logo" src="./shnny-logo.png" alt="The Network — Supportive Housing Network of New York" style="height:40px;width:auto;display:block">
       </a>
       <nav class="v10nav" aria-label="Main" style="display:flex;gap:6px;align-items:center;margin-left:auto;white-space:nowrap">
         <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
@@ -51,7 +92,7 @@
         </sc-for>
       </nav>
       <div style="display:flex;gap:10px;align-items:center;flex-shrink:0;margin-left:auto;white-space:nowrap">
-        <a href="#" style="font-size:14.5px;font-weight:600;color:#006eb3;padding:10px 16px;border-radius:999px;border:1px solid #c8c8c8" style-hover="border-color:#006eb3">Find housing</a>
+        <a href="#" class="s-hide" style="font-size:14.5px;font-weight:600;color:#006eb3;padding:10px 16px;border-radius:999px;border:1px solid #c8c8c8" style-hover="border-color:#006eb3">Find housing</a>
         <a href="#" style="font-size:14.5px;font-weight:600;color:#131313;background:#90b410;padding:11px 20px;border-radius:999px" style-hover="background:#abcb3a;color:#131313">Donate</a>
       </div>
     </div>
@@ -77,7 +118,7 @@
   </header>
 
   <!-- Hero with pop-in stats (WSFSSH) -->
-  <section style="max-width:1400px;margin:0 auto;padding:80px 48px 56px">
+  <section class="m-px v10hero" style="max-width:1400px;margin:0 auto;padding:80px 48px 56px">
     <div class="v10two" style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center">
       <div style="display:flex;flex-direction:column;gap:26px">
         <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Supportive Housing Network of New York</span>
@@ -89,21 +130,21 @@
           <a href="#" style="font-size:15.5px;font-weight:600;color:#006eb3;padding:16px 12px;border-bottom:2px solid #cc6600;border-radius:0" style-hover="color:#b35900">Fund the work →</a>
         </div>
       </div>
-      <div style="position:relative;height:560px">
-        <div data-reveal="up" style="position:absolute;left:0;top:30px;width:60%;height:420px;border-radius:220px 220px 10px 10px;overflow:hidden">
+      <div class="v10collage" style="position:relative;height:560px">
+        <div data-reveal="up" class="v10c1" style="position:absolute;left:0;top:30px;width:60%;height:420px;border-radius:220px 220px 10px 10px;overflow:hidden">
           <div data-speed="-0.06" style="width:100%;height:115%;background:url('./jimmy-dean-e5kv2yzywuy-unsplash-mshxemgg-re1a.jpg') center/cover #e5e5e5"></div>
         </div>
-        <div data-reveal="up" data-delay="150" style="position:absolute;right:0;top:0;width:36%;height:260px;border-radius:10px;overflow:hidden">
+        <div data-reveal="up" data-delay="150" class="v10c2" style="position:absolute;right:0;top:0;width:36%;height:260px;border-radius:10px;overflow:hidden">
           <div data-speed="0.08" style="width:100%;height:115%;background:url('./marlene-celine-nordvik-5q1knujtjam-unspl-mshxmzec-8o00.jpg') center/cover #e5e5e5"></div>
         </div>
-        <div data-reveal="up" data-delay="300" style="position:absolute;right:4%;bottom:0;width:40%;height:250px;border-radius:10px;overflow:hidden">
+        <div data-reveal="up" data-delay="300" class="v10c3" style="position:absolute;right:4%;bottom:0;width:40%;height:250px;border-radius:10px;overflow:hidden">
           <div data-speed="0.14" style="width:100%;height:115%;background:url('./kabita-darlami-iarvfinwdq0-unsplash-mshx9lnp-zigf.jpg') center/cover #e5e5e5"></div>
         </div>
-        <div data-reveal="pop" data-delay="600" style="position:absolute;left:-18px;bottom:70px;background:#cc6600;color:#131313;padding:16px 20px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(19,19,19,.45);animation:v10float 5s ease-in-out infinite">
+        <div data-reveal="pop" data-delay="600" class="v10f1" style="position:absolute;left:-18px;bottom:70px;background:#cc6600;color:#131313;padding:16px 20px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(19,19,19,.45);animation:v10float 5s ease-in-out infinite">
           <span style="display:block;font-family:'Newsreader',Georgia,serif;font-size:38px;line-height:1">62,000</span>
           <span style="font-size:13.5px;font-weight:600">New Yorkers housed</span>
         </div>
-        <div data-reveal="pop" data-delay="800" style="position:absolute;right:30%;top:270px;background:#fff;color:#006eb3;padding:14px 18px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(19,19,19,.35);animation:v10float 6s ease-in-out 1s infinite;display:flex;align-items:center;gap:12px">
+        <div data-reveal="pop" data-delay="800" class="v10f2" style="position:absolute;right:30%;top:270px;background:#fff;color:#006eb3;padding:14px 18px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(19,19,19,.35);animation:v10float 6s ease-in-out 1s infinite;display:flex;align-items:center;gap:12px">
           <span style="width:38px;height:38px;border-radius:50%;background:#eef4dc;display:flex;align-items:center;justify-content:center;font-size:18px" aria-hidden="true">🔑</span>
           <span style="font-size:14px;font-weight:600;line-height:1.3">Lease in your name.<br><span style="font-weight:500;color:#5c5c5c">Support down the hall.</span></span>
         </div>
@@ -112,8 +153,8 @@
   </section>
 
   <!-- Newsletter CTA top and center (ChildHelp) -->
-  <section style="max-width:1400px;margin:0 auto;padding:0 48px 24px">
-    <div data-reveal="up" style="background:#f2f2f2;border-radius:20px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap">
+  <section class="m-px" style="max-width:1400px;margin:0 auto;padding:0 48px 24px">
+    <div data-reveal="up" class="v10nl" style="background:#f2f2f2;border-radius:20px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:20px">
         <span style="width:56px;height:56px;border-radius:50%;background:#007dca;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
@@ -129,7 +170,7 @@
       <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
         <form onSubmit="{{ subscribe }}" style="display:flex;gap:10px;flex-wrap:wrap">
           <label for="v10email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
-          <input id="v10email" type="email" required="" placeholder="you@example.org" style="font-size:16px;padding:15px 20px;border-radius:999px;border:1px solid #c8c8c8;background:#fff;width:300px;color:#131313">
+          <input id="v10email" class="v10email" type="email" required="" placeholder="you@example.org" style="font-size:16px;padding:15px 20px;border-radius:999px;border:1px solid #c8c8c8;background:#fff;width:300px;color:#131313">
           <button type="submit" style="font-size:15.5px;font-weight:600;color:#131313;background:#90b410;padding:15px 26px;border-radius:999px;border:0" style-hover="background:#abcb3a">Subscribe</button>
         </form>
       </sc-if>
@@ -137,8 +178,8 @@
   </section>
 
   <!-- Impact infographic with count-up (WSFSSH) -->
-  <section style="max-width:1400px;margin:0 auto;padding:72px 48px 88px">
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px">
+  <section class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:72px 48px 88px">
+    <div class="m-2" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px">
       <div data-reveal="up" style="display:flex;flex-direction:column;gap:12px;border-top:4px solid #007dca;padding-top:22px">
         <span data-count="62000" style="font-family:'Newsreader',Georgia,serif;font-size:clamp(44px,4.4vw,66px);line-height:1;color:#007dca;font-variant-numeric:tabular-nums">62,000</span>
         <span style="font-size:15.5px;line-height:1.45;color:#4a4a4a">New Yorkers living in supportive housing today</span>
@@ -160,7 +201,7 @@
 
   <!-- Audience tabs that swap content (Kiva) -->
   <section style="background:#3c3b3b;color:#fff">
-    <div style="max-width:1400px;margin:0 auto;padding:96px 48px">
+    <div class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:96px 48px">
       <div style="display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:36px">
         <h2 data-reveal="up" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.02;letter-spacing:-.02em;margin:0;max-width:13em">Start with what you came for</h2>
         <div role="tablist" aria-label="Choose a topic" style="display:flex;gap:8px;flex-wrap:wrap">
@@ -169,7 +210,7 @@
           </sc-for>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+      <div class="m-1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
         <sc-for list="{{ tabCards }}" as="c" hint-placeholder-count="3">
           <a href="#" style="display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;color:#006eb3" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)">
             <div style="height:220px;overflow:hidden;background:#e5e5e5"><div style="{{ c.img }}"></div></div>
@@ -187,7 +228,7 @@
 
   <!-- Hover-driven focus areas, color shifts per photo (Doris Duke) -->
   <section style="{{ ideaBg }}">
-    <div class="v10two" style="max-width:1400px;margin:0 auto;padding:104px 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center">
+    <div class="v10two m-px m-py" style="max-width:1400px;margin:0 auto;padding:104px 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center">
       <div style="display:flex;flex-direction:column;gap:8px">
         <span style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#006eb3;margin-bottom:14px">What we work on</span>
         <sc-for list="{{ ideas }}" as="i" hint-placeholder-count="4">
@@ -199,14 +240,14 @@
         </sc-for>
       </div>
       <div style="display:flex;flex-direction:column;gap:20px">
-        <div style="height:440px;border-radius:220px 220px 12px 12px;overflow:hidden;background:#e5e5e5"><div style="{{ idea.img }}"></div></div>
+        <div class="v10ideaimg" style="height:440px;border-radius:220px 220px 12px 12px;overflow:hidden;background:#e5e5e5"><div style="{{ idea.img }}"></div></div>
         <p style="font-size:18px;line-height:1.6;color:#131313;margin:0;max-width:30em">{{ idea.body }}</p>
       </div>
     </div>
   </section>
 
   <!-- Program cohort spotlight (Leadership Fellows / Urban Design Forum) -->
-  <section style="max-width:1400px;margin:0 auto;padding:104px 48px">
+  <section class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:104px 48px">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px">
       <div style="display:flex;flex-direction:column;gap:14px">
         <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Programs</span>
@@ -219,7 +260,7 @@
       </div>
     </div>
     <div class="v10two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px;align-items:start">
-      <div style="{{ prog.cardStyle }}">
+      <div class="v10card" style="{{ prog.cardStyle }}">
         <span style="font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.85">{{ prog.cohort }}</span>
         <span style="font-family:'Newsreader',Georgia,serif;font-size:40px;line-height:1.02">{{ prog.name }}</span>
         <p style="font-size:16.5px;line-height:1.6;margin:0;opacity:.92">{{ prog.body }}</p>
@@ -228,7 +269,7 @@
           <a href="#" style="font-size:14.5px;font-weight:600;color:inherit;padding:12px 6px;border-bottom:2px solid currentColor;border-radius:0" style-hover="opacity:.8">Past cohorts: 2025 · 2024 →</a>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px">
+      <div class="m-2" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px">
         <sc-for list="{{ prog.fellows }}" as="f" hint-placeholder-count="8">
           <a href="#" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;color:#006eb3" style-hover="color:#b35900">
             <span style="{{ f.avatar }}">{{ f.initials }}</span>
@@ -242,12 +283,12 @@
 
   <!-- History timeline (WSFSSH / MAS / Urban Pathways) -->
   <section id="history" style="background:#f2f2f2">
-    <div style="max-width:1400px;margin:0 auto;padding:104px 48px">
+    <div class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:104px 48px">
       <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px">
         <h2 data-reveal="up" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.02;letter-spacing:-.02em;color:#007dca;margin:0">Our history</h2>
         <a href="#" style="font-size:15px;font-weight:600;color:#006eb3;padding-bottom:4px;border-bottom:2px solid #cc6600" style-hover="color:#b35900">The full timeline →</a>
       </div>
-      <div ref="{{ lineWrapRef }}" style="position:relative;margin:0 22px">
+      <div ref="{{ lineWrapRef }}" class="v10years" style="position:relative;margin:0 22px">
         <div style="position:absolute;left:0;right:0;top:21px;height:3px;background:#d6d6d6;border-radius:3px"></div>
         <div ref="{{ lineRef }}" style="{{ lineFill }}"></div>
         <div style="position:relative;display:flex;justify-content:space-between">
@@ -260,8 +301,8 @@
         </div>
       </div>
       <div class="v10two" style="margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center;background:#fff;border-radius:20px;overflow:hidden">
-        <div style="height:340px;background:#e5e5e5"><div style="{{ chapter.img }}"></div></div>
-        <div style="padding:36px 48px 36px 0;display:flex;flex-direction:column;gap:14px">
+        <div class="v10chapimg" style="height:340px;background:#e5e5e5"><div style="{{ chapter.img }}"></div></div>
+        <div class="v10chaptext" style="padding:36px 48px 36px 0;display:flex;flex-direction:column;gap:14px">
           <span style="font-family:'Newsreader',Georgia,serif;font-size:60px;line-height:1;color:#cc6600">{{ chapter.year }}</span>
           <span style="font-family:'Newsreader',Georgia,serif;font-size:32px;line-height:1.1;color:#007dca">{{ chapter.title }}</span>
           <p style="font-size:17px;line-height:1.62;color:#3c3b3b;margin:0;max-width:32em">{{ chapter.body }}</p>
@@ -271,7 +312,7 @@
   </section>
 
   <!-- Membership: benefits accordion, steps, inquiry form (National Council) -->
-  <section id="join" style="max-width:1400px;margin:0 auto;padding:104px 48px">
+  <section id="join" class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:104px 48px">
     <div class="v10two" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:start">
       <div style="display:flex;flex-direction:column;gap:22px">
         <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Membership</span>
@@ -294,13 +335,13 @@
       <div style="display:flex;flex-direction:column;gap:28px">
         <div data-reveal="up" style="display:flex;flex-direction:column;gap:18px">
           <span style="font-family:'Newsreader',Georgia,serif;font-size:30px;color:#007dca">How to join</span>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+          <div class="m-1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
             <div style="background:#faeee2;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Newsreader',Georgia,serif;font-size:34px;line-height:1;color:#cc6600">1</span><span style="font-size:15px;font-weight:600;color:#006eb3">Send an inquiry</span><span style="font-size:13.5px;line-height:1.4;color:#4a4a4a">The form below takes two minutes</span></div>
             <div style="background:#e5f2fa;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Newsreader',Georgia,serif;font-size:34px;line-height:1;color:#007dca">2</span><span style="font-size:15px;font-weight:600;color:#006eb3">Talk with our team</span><span style="font-size:13.5px;line-height:1.4;color:#4a4a4a">We'll walk you through dues and benefits</span></div>
             <div style="background:#eef4dc;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Newsreader',Georgia,serif;font-size:34px;line-height:1;color:#5e7a00">3</span><span style="font-size:15px;font-weight:600;color:#006eb3">Get started</span><span style="font-size:13.5px;line-height:1.4;color:#4a4a4a">Member login, guide and directory listing</span></div>
           </div>
         </div>
-        <div data-reveal="up" data-delay="150" style="background:#006eb3;color:#fff;border-radius:20px;padding:32px">
+        <div data-reveal="up" data-delay="150" class="v10inq" style="background:#006eb3;color:#fff;border-radius:20px;padding:32px">
           <sc-if value="{{ inquirySent }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;gap:10px;padding:30px 0">
               <span style="font-family:'Newsreader',Georgia,serif;font-size:30px">Thank you.</span>
@@ -310,7 +351,7 @@
           <sc-if value="{{ inquiryOpen }}" hint-placeholder-val="{{ true }}">
             <form onSubmit="{{ sendInquiry }}" style="display:flex;flex-direction:column;gap:16px">
               <span style="font-family:'Newsreader',Georgia,serif;font-size:28px">Membership inquiry</span>
-              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+              <div class="m-1" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
                 <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:#fff">Organization<input required="" type="text" style="font-size:15.5px;padding:13px 14px;border-radius:10px;border:0;color:#131313"></label>
                 <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:#fff">Work email<input required="" type="email" style="font-size:15.5px;padding:13px 14px;border-radius:10px;border:0;color:#131313"></label>
               </div>
@@ -328,12 +369,12 @@
     </div>
 
     <!-- Member logo wall (CoLabs) -->
-    <div style="margin-top:88px;display:flex;flex-direction:column;gap:28px">
+    <div class="v10logowall" style="margin-top:88px;display:flex;flex-direction:column;gap:28px">
       <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
         <span style="font-family:'Newsreader',Georgia,serif;font-size:30px;color:#007dca">A few of our members</span>
         <a href="#" style="font-size:15px;font-weight:600;color:#006eb3;padding-bottom:4px;border-bottom:2px solid #cc6600" style-hover="color:#b35900">Browse the member directory →</a>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px">
+      <div class="v10logos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px">
         <sc-for list="{{ logos }}" as="l" hint-placeholder-count="11">
           <a href="#" data-reveal="pop" data-delay="{{ l.delay }}" aria-label="{{ l.name }}" style="height:120px;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:20px;filter:grayscale(1);opacity:.8;transition:filter .3s, opacity .3s, transform .3s" style-hover="filter:none;opacity:1;transform:translateY(-3px)">
             <img src="{{ l.src }}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
@@ -349,7 +390,7 @@
 
   <!-- News & press hits (NYLPI) + upcoming events (Alliance) -->
   <section id="news" style="border-top:1px solid #e5e5e5">
-    <div class="v10two" style="max-width:1400px;margin:0 auto;padding:96px 48px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px">
+    <div class="v10two m-px m-py" style="max-width:1400px;margin:0 auto;padding:96px 48px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px">
       <div style="display:flex;flex-direction:column;gap:28px">
         <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
           <h2 data-reveal="up" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1;letter-spacing:-.02em;color:#007dca;margin:0">In the news</h2>
@@ -361,7 +402,7 @@
         </div>
         <div style="display:flex;flex-direction:column">
           <sc-for list="{{ news }}" as="n" hint-placeholder-count="5">
-            <a href="#" style="display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;border-top:1px solid #dcdcdc;color:#006eb3" style-hover="color:#b35900">
+            <a href="#" class="v10newsrow" style="display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;border-top:1px solid #dcdcdc;color:#006eb3" style-hover="color:#b35900">
               <span style="{{ n.tagStyle }}">{{ n.type }}</span>
               <span style="display:flex;flex-direction:column;gap:5px"><span style="font-size:19px;font-weight:600;line-height:1.3">{{ n.title }}</span><span style="font-size:14px;color:#5c5c5c">{{ n.meta }}</span></span>
               <span style="display:flex;gap:8px" aria-hidden="true"><span style="width:34px;height:34px;border-radius:50%;border:1px solid #cfcfcf;display:flex;align-items:center;justify-content:center;font-size:14px">↗</span></span>
@@ -391,28 +432,28 @@
 
   <!-- Resource library: photo headers + filter (UHAB / CoLabs / MAS / Shade UK) -->
   <section style="background:#f2f2f2">
-    <div style="max-width:1400px;margin:0 auto;padding:96px 48px">
+    <div class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:96px 48px">
       <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px">
         <div style="display:flex;flex-direction:column;gap:14px">
           <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Resource library</span>
           <h2 data-reveal="up" data-delay="100" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.02;letter-spacing:-.02em;color:#007dca;margin:0">Reports, guides and toolkits</h2>
         </div>
-        <label style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cfcfcf;border-radius:999px;padding:12px 20px;min-width:300px">
+        <label style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cfcfcf;border-radius:999px;padding:12px 20px;min-width:300px" class="v10search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
           <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the library</span>
           <input type="search" placeholder="Search the library" style="border:0;outline:0;font-size:15.5px;flex:1;background:transparent;color:#131313">
         </label>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px">
+      <div class="m-2" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px">
         <sc-for list="{{ resCats }}" as="r" hint-placeholder-count="4">
-          <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.selected }}" style="{{ r.style }}">
+          <button type="button" class="v10rescat" onClick="{{ r.pick }}" aria-pressed="{{ r.selected }}" style="{{ r.style }}">
             <span style="{{ r.img }}"></span>
             <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,19,19,0) 30%,rgba(19,19,19,.88))"></span>
             <span style="position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:end;color:#fff;text-align:left"><span style="font-family:'Newsreader',Georgia,serif;font-size:24px;line-height:1.05">{{ r.label }}</span><span style="font-size:13px;font-weight:600">{{ r.count }}</span></span>
           </button>
         </sc-for>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+      <div class="m-1" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
         <sc-for list="{{ resources }}" as="r" hint-placeholder-count="6">
           <a href="#" style="background:#fff;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;color:#006eb3;border:1px solid #e5e5e5" style-hover="border-color:#006eb3">
             <span style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5c5c5c"><span>{{ r.cat }}</span><span>{{ r.year }}</span></span>
@@ -425,7 +466,7 @@
   </section>
 
   <!-- Instagram embed (BCS) -->
-  <section style="max-width:1400px;margin:0 auto;padding:96px 48px">
+  <section class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:96px 48px">
     <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px">
       <div style="display:flex;flex-direction:column;gap:8px">
         <h2 data-reveal="up" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(32px,3vw,46px);line-height:1;letter-spacing:-.02em;color:#007dca;margin:0">Follow along on Instagram</h2>
@@ -433,7 +474,7 @@
       </div>
       <a href="#" style="font-size:15px;font-weight:600;color:#131313;background:#90b410;padding:13px 22px;border-radius:999px" style-hover="background:#abcb3a;color:#131313">@shnny on Instagram</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">
+    <div class="m-3" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">
       <sc-for list="{{ insta }}" as="p" hint-placeholder-count="6">
         <a href="#" data-reveal="pop" data-delay="{{ p.delay }}" aria-label="{{ p.alt }}" style="position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;display:block;background:#e5e5e5">
           <span style="{{ p.img }}"></span>
@@ -444,7 +485,7 @@
   </section>
 
   <footer style="background:#3c3b3b;color:#e0e0e0">
-    <div style="max-width:1400px;margin:0 auto;padding:64px 48px 32px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px">
+    <div class="m-px v10foot" style="max-width:1400px;margin:0 auto;padding:64px 48px 32px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px">
       <div style="display:flex;flex-direction:column;gap:16px">
         <img src="./shnny-logo.png" alt="The Network" style="height:44px;width:auto;align-self:flex-start;filter:brightness(0) invert(1)">
         <p style="font-size:14.5px;line-height:1.6;color:#c8c8c8;margin:0;max-width:24em">Supportive Housing Network of New York, representing over 200 nonprofits that develop and operate supportive housing.</p>
@@ -453,7 +494,7 @@
       <nav aria-label="Members" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#abcb3a">Members</span><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Directory</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Funding Guide</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Member login</a></nav>
       <nav aria-label="Organization" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#abcb3a">The Network</span><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">About</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Jobs</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Contact</a></nav>
     </div>
-    <div style="max-width:1400px;margin:0 auto;padding:20px 48px 32px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div class="m-px" style="max-width:1400px;margin:0 auto;padding:20px 48px 32px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
       <span style="font-size:13px;color:#c8c8c8">Copyright ©2026, Supportive Housing Network of New York</span>
       <span style="font-size:13px;color:#c8c8c8">News, events, fellows and resources are placeholders</span>
     </div>
