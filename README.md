@@ -1,15 +1,15 @@
 # Shnny.org homepage redesign
 
-Static preview site for the Supportive Housing Network of New York homepage redesign, published with GitHub Pages at <https://shnny-cgr1.github.io/>.
+Static preview site for the Supportive Housing Network of New York homepage redesign, published with GitHub Pages at <https://shnny-web-preview.cgr.one/> (custom domain set by `CNAME`; <https://shnny-cgr1.github.io/> redirects there).
 
 ## Pages
 
 | URL | Design |
 | --- | --- |
-| [`/`](https://shnny-cgr1.github.io/) (`index.html`) | v10 Inspiration (current homepage) |
-| [`/v7-kinetic.dc.html`](https://shnny-cgr1.github.io/v7-kinetic.dc.html) | v7 Kinetic |
-| [`/v8-open-door.dc.html`](https://shnny-cgr1.github.io/v8-open-door.dc.html) | v8 Open Door |
-| [`/v9-timeline.dc.html`](https://shnny-cgr1.github.io/v9-timeline.dc.html) | v9 Timeline |
+| [`/`](https://shnny-web-preview.cgr.one/) (`index.html`) | v10 Inspiration (current homepage) |
+| [`/v7-kinetic.dc.html`](https://shnny-web-preview.cgr.one/v7-kinetic.dc.html) | v7 Kinetic |
+| [`/v8-open-door.dc.html`](https://shnny-web-preview.cgr.one/v8-open-door.dc.html) | v8 Open Door |
+| [`/v9-timeline.dc.html`](https://shnny-web-preview.cgr.one/v9-timeline.dc.html) | v9 Timeline |
 
 Each page is a design-canvas (`<x-dc>`) document rendered in the browser by `support.js`, which loads React 18 from unpkg. Nothing needs to be built.
 
