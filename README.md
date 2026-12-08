@@ -24,5 +24,6 @@ Each page is a design-canvas (`<x-dc>`) document rendered in the browser by `sup
 1. Unzip the export somewhere outside this repo.
 2. Copy the `.dc.html` page over the matching file here (`SHNNY v10 Inspiration.dc.html` → `index.html`, and so on), plus `support.js`, `logos/` and any new images.
 3. In each page, delete the `<script src="./_runtime/open-from-disk.js" …>` tag (it only matters when opening files from disk) and keep the `<title>`, description and robots tags.
-4. Resize any new photos before committing.
-5. Run a local server to check (`python -m http.server`), then commit and push to `main`.
+4. Re-apply the `componentDidUpdate` fix if the export still has `componentDidUpdate(_, prev)`. The runtime passes only `prevProps`, so `prev` is undefined and every update throws. Add `seenState = this.state;` after the `state = { … };` field, and start the method with `componentDidUpdate() { const prev = this.seenState; this.seenState = this.state; …`.
+5. Resize any new photos before committing.
+6. Run a local server to check (`python -m http.server`), then commit and push to `main`.
