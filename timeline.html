@@ -7,6 +7,15 @@
 <meta name="description" content="The Supportive Housing Network of New York is the statewide membership association for nonprofit supportive housing providers.">
 <meta name="robots" content="noindex, nofollow">
 <script src="./support.js"></script>
+<style>
+  /* "All versions" link back to the landing page (added after export; see README) */
+  .allv { position:fixed; left:16px; bottom:16px; z-index:55; display:inline-flex; align-items:center; gap:8px; padding:11px 17px 11px 14px; border-radius:999px; background:#0e2537; color:#f5f3ee; font:700 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; box-shadow:0 10px 28px -10px rgba(14,37,55,.7); transition:background-color .2s; }
+  .allv span { color:#f2c014; font-size:14px; letter-spacing:0; transition:transform .2s; }
+  .allv:hover { color:#fff; background:#24415d; }
+  .allv:hover span { transform:translateX(-3px); }
+  .allv:focus-visible { outline:3px solid #f2c014; outline-offset:3px; }
+  @media print { .allv { display:none; } }
+</style>
 </head>
 <body>
 <x-dc>
@@ -298,5 +307,6 @@ class Component extends DCLogic {
   }
 }
 </script>
+<a class="allv" href="/"><span aria-hidden="true">←</span>All versions</a>
 </body>
 </html>
