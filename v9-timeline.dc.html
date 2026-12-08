@@ -19,6 +19,23 @@
   a { color:#006eb3; text-decoration:none; }
   a:hover { color:#b35900; }
   @media (max-width:1100px) { .v9nav { display:none !important; } }
+  /* Menu button and panel for screens without room for the header nav */
+  html { scroll-padding-top:84px; }
+  .xmenubtn, .xmenu { display:none; }
+  @media (max-width:1100px) { .xmenubtn { display:flex; } .xmenu { display:block; } }
+  .xmenubtn { flex-direction:column; align-items:center; justify-content:center; gap:4px; width:44px; height:44px; flex-shrink:0; padding:0; border-radius:6px; border:1px solid #c8c8c8; background:#fff; color:#131313; }
+  .xmenubtn:hover { border-color:#006eb3; }
+  .xmenubtn span { display:block; width:18px; height:2px; border-radius:2px; background:currentColor; transition:transform .2s, opacity .2s; }
+  .xmenubtn[aria-expanded="true"] span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+  .xmenubtn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+  .xmenubtn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+  .xmenu { position:absolute; left:0; right:0; top:100%; background:#fff; border-top:1px solid #e5e5e5; border-bottom:1px solid #e5e5e5; box-shadow:0 24px 40px -24px rgba(19,19,19,.35); max-height:calc(100vh - 120px); overflow-y:auto; }
+  .xmenu a { display:block; padding:14px 0; font-size:20px; font-weight:600; color:#131313; border-bottom:1px solid #eee; }
+  .xmenu a:hover { color:#b35900; }
+  .xmenu a.xsub { padding:10px 0 10px 18px; font-size:16px; font-weight:500; color:#4a4a4a; }
+  .xmenu a.xcta { display:inline-block; margin-top:22px; padding:12px 22px; font-size:16px; color:#006eb3; border:1px solid #006eb3; border-radius:6px; }
+  .xmenu a.xcta:hover { background:#006eb3; color:#fff; }
+  @media (max-width:360px) { header .m-logo, header .v10logo { height:28px !important; } .xmenubtn { width:40px; height:40px; } }
   /* Phone layout */
   @media (max-width:760px) {
     .m-px { padding-left:20px !important; padding-right:20px !important; }
@@ -63,8 +80,21 @@
       <div style="display:flex;gap:10px;align-items:center;flex-shrink:0;margin-left:auto;white-space:nowrap">
         <a href="#" class="s-hide" style="font-size:14.5px;font-weight:600;color:#006eb3;padding:10px 16px;border-radius:6px;border:1px solid #c8c8c8" style-hover="border-color:#006eb3">Find housing</a>
         <a href="#" style="font-size:14.5px;font-weight:600;color:#131313;background:#90b410;padding:11px 20px;border-radius:6px" style-hover="background:#abcb3a;color:#131313">Donate</a>
+        <button type="button" class="xmenubtn" ref="{{ menuBtnRef }}" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <nav class="xmenu" aria-label="Menu" onClick="{{ closeMenuOnLink }}">
+        <div class="m-px" style="max-width:1400px;margin:0 auto;padding:6px 48px 28px">
+          <a href="#history">Our history</a>
+          <a href="#members">Members</a>
+          <a href="#">Policy</a>
+          <a href="#">Events</a>
+          <a href="#">Jobs</a>
+          <a href="#" class="xcta">Find housing</a>
+        </div>
+      </nav>
+    </sc-if>
   </header>
 
   <section class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:96px 48px 104px">
@@ -179,12 +209,31 @@ const LOGOS = [
 ].map(([f, name], i) => ({ src: "./logos/" + f, name, delay: String(i * 60) }));
 
 class Component extends DCLogic {
-  state = { a: 0, shown: CH[0].num };
+  state = { a: 0, shown: CH[0].num, menu: false };
   // The dc runtime calls componentDidUpdate with prevProps only, so keep our own previous-state snapshot.
   seenState = this.state;
+  // Menu button for screens without room for the header nav (added after export; see README).
+  menuBtnRef = React.createRef();
+  toggleMenu = () => this.setState({ menu: !this.state.menu });
+  closeMenuOnLink = e => { if (e.target.closest("a")) this.setState({ menu: false }); };
+  menuMount() {
+    this.onMenuKey = e => {
+      if (e.key !== "Escape" || !this.state.menu) return;
+      this.setState({ menu: false });
+      this.menuBtnRef.current && this.menuBtnRef.current.focus();
+    };
+    this.onMenuClick = e => { if (this.state.menu && !e.target.closest("header")) this.setState({ menu: false }); };
+    document.addEventListener("keydown", this.onMenuKey);
+    document.addEventListener("click", this.onMenuClick);
+  }
+  menuUnmount() {
+    document.removeEventListener("keydown", this.onMenuKey);
+    document.removeEventListener("click", this.onMenuClick);
+  }
   yearRef = React.createRef(); lineRef = React.createRef();
 
   componentDidMount() {
+    this.menuMount();
     this.rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.setupMotion();
     if (this.lineRef.current && !this.rm)
@@ -194,7 +243,7 @@ class Component extends DCLogic {
     }), { rootMargin: "-45% 0px -45% 0px" });
     document.querySelectorAll("[data-chapter]").forEach(el => this.cio.observe(el));
   }
-  componentWillUnmount() { this.io && this.io.disconnect(); this.cio && this.cio.disconnect(); cancelAnimationFrame(this.nr); }
+  componentWillUnmount() { this.menuUnmount(); this.io && this.io.disconnect(); this.cio && this.cio.disconnect(); cancelAnimationFrame(this.nr); }
   componentDidUpdate() {
     const prev = this.seenState;
     this.seenState = this.state;
@@ -229,6 +278,8 @@ class Component extends DCLogic {
   renderVals() {
     const a = this.state.a, c = CH[a];
     return {
+      menuBtnRef: this.menuBtnRef, toggleMenu: this.toggleMenu, closeMenuOnLink: this.closeMenuOnLink,
+      menuOpen: !!this.state.menu, menuExpanded: String(!!this.state.menu),
       yearRef: this.yearRef, lineRef: this.lineRef,
       year: c.year, unit: c.unit, shown: this.state.shown.toLocaleString(),
       ticks: CH.map((x, i) => ({

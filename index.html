@@ -24,6 +24,23 @@
   @keyframes v10pulse { 0%,100% { opacity:1 } 50% { opacity:.35 } }
   @keyframes v10float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-10px) } }
   @media (max-width:1100px) { .v10nav { display:none !important; } .v10two { grid-template-columns:minmax(0,1fr) !important; } .v10chaptext { padding:0 32px 36px !important; } }
+  /* Menu button and panel for screens without room for the header nav */
+  html { scroll-padding-top:84px; }
+  .xmenubtn, .xmenu { display:none; }
+  @media (max-width:1100px) { .xmenubtn { display:flex; } .xmenu { display:block; } }
+  .xmenubtn { flex-direction:column; align-items:center; justify-content:center; gap:4px; width:44px; height:44px; flex-shrink:0; padding:0; border-radius:999px; border:1px solid #c8c8c8; background:#fff; color:#131313; }
+  .xmenubtn:hover { border-color:#006eb3; }
+  .xmenubtn span { display:block; width:18px; height:2px; border-radius:2px; background:currentColor; transition:transform .2s, opacity .2s; }
+  .xmenubtn[aria-expanded="true"] span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+  .xmenubtn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+  .xmenubtn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+  .xmenu { position:absolute; left:0; right:0; top:100%; background:#fff; border-top:1px solid #e5e5e5; border-bottom:1px solid #e5e5e5; box-shadow:0 24px 40px -24px rgba(19,19,19,.35); max-height:calc(100vh - 120px); overflow-y:auto; }
+  .xmenu a { display:block; padding:14px 0; font-size:20px; font-weight:600; color:#131313; border-bottom:1px solid #eee; }
+  .xmenu a:hover { color:#b35900; }
+  .xmenu a.xsub { padding:10px 0 10px 18px; font-size:16px; font-weight:500; color:#4a4a4a; }
+  .xmenu a.xcta { display:inline-block; margin-top:22px; padding:12px 22px; font-size:16px; color:#006eb3; border:1px solid #006eb3; border-radius:999px; }
+  .xmenu a.xcta:hover { background:#006eb3; color:#fff; }
+  @media (max-width:360px) { header .m-logo, header .v10logo { height:28px !important; } .xmenubtn { width:40px; height:40px; } }
   /* Phone layout */
   @media (max-width:760px) {
     .m-px { padding-left:20px !important; padding-right:20px !important; }
@@ -94,6 +111,7 @@
       <div style="display:flex;gap:10px;align-items:center;flex-shrink:0;margin-left:auto;white-space:nowrap">
         <a href="#" class="s-hide" style="font-size:14.5px;font-weight:600;color:#006eb3;padding:10px 16px;border-radius:999px;border:1px solid #c8c8c8" style-hover="border-color:#006eb3">Find housing</a>
         <a href="#" style="font-size:14.5px;font-weight:600;color:#131313;background:#90b410;padding:11px 20px;border-radius:999px" style-hover="background:#abcb3a;color:#131313">Donate</a>
+        <button type="button" class="xmenubtn" ref="{{ menuBtnRef }}" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
     <sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
@@ -114,6 +132,19 @@
           </div>
         </div>
       </div>
+    </sc-if>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <nav class="xmenu" aria-label="Menu" onClick="{{ closeMenuOnLink }}">
+        <div class="m-px" style="max-width:1400px;margin:0 auto;padding:6px 48px 28px">
+          <sc-for list="{{ menuNav }}" as="g" hint-placeholder-count="5">
+            <a href="#">{{ g.label }}</a>
+            <sc-for list="{{ g.subs }}" as="m" hint-placeholder-count="0">
+              <a href="#" class="xsub">{{ m.label }}</a>
+            </sc-for>
+          </sc-for>
+          <a href="#" class="xcta">Find housing</a>
+        </div>
+      </nav>
     </sc-if>
   </header>
 
@@ -641,12 +672,31 @@ const INSTA = [
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 class Component extends DCLogic {
-  state = { b: 0, mega: null, tab: 0, idea: 0, prog: 0, year: 0, open: 0, news: "All", res: null, subscribed: false, inquiry: false, lineIn: false };
+  state = { b: 0, mega: null, menu: false, tab: 0, idea: 0, prog: 0, year: 0, open: 0, news: "All", res: null, subscribed: false, inquiry: false, lineIn: false };
   // The dc runtime calls componentDidUpdate with prevProps only, so keep our own previous-state snapshot.
   seenState = this.state;
+  // Menu button for screens without room for the header nav (added after export; see README).
+  menuBtnRef = React.createRef();
+  toggleMenu = () => this.setState({ menu: !this.state.menu });
+  closeMenuOnLink = e => { if (e.target.closest("a")) this.setState({ menu: false }); };
+  menuMount() {
+    this.onMenuKey = e => {
+      if (e.key !== "Escape" || !this.state.menu) return;
+      this.setState({ menu: false });
+      this.menuBtnRef.current && this.menuBtnRef.current.focus();
+    };
+    this.onMenuClick = e => { if (this.state.menu && !e.target.closest("header")) this.setState({ menu: false }); };
+    document.addEventListener("keydown", this.onMenuKey);
+    document.addEventListener("click", this.onMenuClick);
+  }
+  menuUnmount() {
+    document.removeEventListener("keydown", this.onMenuKey);
+    document.removeEventListener("click", this.onMenuClick);
+  }
   tickRef = React.createRef(); lineRef = React.createRef(); lineWrapRef = React.createRef();
 
   componentDidMount() {
+    this.menuMount();
     this.rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.timer = setInterval(() => this.setState(s => ({ b: (s.b + 1) % BREAKING.length })), 5000);
     this.setupMotion();
@@ -655,6 +705,7 @@ class Component extends DCLogic {
     this.parallax();
   }
   componentWillUnmount() {
+    this.menuUnmount();
     clearInterval(this.timer); window.removeEventListener("scroll", this.onScroll);
     this.io && this.io.disconnect(); this.cio && this.cio.disconnect(); this.lio && this.lio.disconnect();
   }
@@ -762,6 +813,9 @@ class Component extends DCLogic {
     const resources = RES.filter(r => !s.res || r.cat === s.res).slice(0, 6);
 
     return {
+      menuBtnRef: this.menuBtnRef, toggleMenu: this.toggleMenu, closeMenuOnLink: this.closeMenuOnLink,
+      menuOpen: !!this.state.menu, menuExpanded: String(!!this.state.menu),
+      menuNav: NAV.map(n => ({ label: n.label, subs: n.key ? MEGA[n.key].items.map(i => ({ label: i.label })) : [] })),
       tickRef: this.tickRef, lineRef: this.lineRef, lineWrapRef: this.lineWrapRef,
       breaking: BREAKING[s.b],
       nav, mega, megaOpen: !!s.mega, closeMega: () => this.setState({ mega: null }),
