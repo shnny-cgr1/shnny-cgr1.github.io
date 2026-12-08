@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Network | Supportive Housing Network of New York</title>
+<meta name="description" content="The Supportive Housing Network of New York is the statewide membership association for nonprofit supportive housing providers.">
+<meta name="robots" content="noindex, nofollow">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#fff; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { color:#006eb3; text-decoration:none; }
+  a:hover { color:#b35900; }
+  button { font-family:inherit; cursor:pointer; }
+  input, select, textarea { font-family:inherit; }
+  :focus-visible { outline:3px solid #cc6600; outline-offset:2px; }
+  @keyframes v10pulse { 0%,100% { opacity:1 } 50% { opacity:.35 } }
+  @keyframes v10float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-10px) } }
+  @media (max-width:1100px) { .v10nav { display:none !important; } .v10two { grid-template-columns:minmax(0,1fr) !important; } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',system-ui,sans-serif;color:#131313;background:#fff;overflow-x:clip">
+
+  <!-- Breaking news bar (Alliance for Rights & Recovery) -->
+  <div style="background:#3c3b3b;color:#fff">
+    <div style="max-width:1400px;margin:0 auto;padding:10px 48px;display:flex;align-items:center;gap:18px;font-size:14px">
+      <span style="display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#131313;background:#cc6600;padding:5px 10px;border-radius:4px;flex-shrink:0"><span style="width:7px;height:7px;border-radius:50%;background:#131313;animation:v10pulse 1.6s infinite"></span>Breaking</span>
+      <a ref="{{ tickRef }}" href="#news" style="color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" style-hover="color:#abcb3a">{{ breaking }}</a>
+      <a href="#events" style="color:#e0e0e0;flex-shrink:0;white-space:nowrap" style-hover="color:#abcb3a">Next up: Annual Conference, May 2027 →</a>
+    </div>
+  </div>
+
+  <!-- Header with image mega-menu (Urban Pathways) -->
+  <header onMouseLeave="{{ closeMega }}" style="position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e5e5e5">
+    <div style="max-width:1400px;margin:0 auto;padding:0 48px;height:76px;display:flex;align-items:center;gap:32px">
+      <a href="#" style="display:flex;align-items:center;flex-shrink:0">
+        <img src="./shnny-logo.png" alt="The Network — Supportive Housing Network of New York" style="height:40px;width:auto;display:block">
+      </a>
+      <nav class="v10nav" aria-label="Main" style="display:flex;gap:6px;align-items:center;margin-left:auto;white-space:nowrap">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+          <a href="#" onMouseEnter="{{ n.open }}" onFocus="{{ n.open }}" style="{{ n.style }}">{{ n.label }}</a>
+        </sc-for>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center;flex-shrink:0;margin-left:auto;white-space:nowrap">
+        <a href="#" style="font-size:14.5px;font-weight:600;color:#006eb3;padding:10px 16px;border-radius:999px;border:1px solid #c8c8c8" style-hover="border-color:#006eb3">Find housing</a>
+        <a href="#" style="font-size:14.5px;font-weight:600;color:#131313;background:#90b410;padding:11px 20px;border-radius:999px" style-hover="background:#abcb3a;color:#131313">Donate</a>
+      </div>
+    </div>
+    <sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #e5e5e5;box-shadow:0 24px 40px -24px rgba(19,19,19,.35)">
+        <div style="max-width:1400px;margin:0 auto;padding:32px 48px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:48px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Newsreader',Georgia,serif;font-size:32px;line-height:1.05;color:#007dca">{{ mega.title }}</span>
+            <span style="font-size:15.5px;line-height:1.55;color:#4a4a4a">{{ mega.blurb }}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+            <sc-for list="{{ mega.items }}" as="m" hint-placeholder-count="3">
+              <a href="#" style="display:flex;flex-direction:column;gap:12px;color:#006eb3" style-hover="color:#b35900">
+                <div style="height:150px;border-radius:10px;overflow:hidden;background:#e5e5e5"><div style="{{ m.img }}"></div></div>
+                <span style="font-size:17px;font-weight:600">{{ m.label }} →</span>
+                <span style="font-size:14px;line-height:1.45;color:#5c5c5c">{{ m.desc }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- Hero with pop-in stats (WSFSSH) -->
+  <section style="max-width:1400px;margin:0 auto;padding:80px 48px 56px">
+    <div class="v10two" style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:26px">
+        <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Supportive Housing Network of New York</span>
+        <h1 data-reveal="up" data-delay="100" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(46px,5.4vw,82px);line-height:1;letter-spacing:-.025em;color:#007dca;margin:0;text-wrap:balance">A home, and the help to <em style="color:#cc6600">keep it</em>.</h1>
+        <p data-reveal="up" data-delay="200" style="font-size:19px;line-height:1.62;color:#3c3b3b;margin:0;max-width:31em;text-wrap:pretty">We represent the 200+ nonprofits that build and run supportive housing across New York State: permanent apartments with services on site, for people who have been homeless or institutionalized.</p>
+        <div data-reveal="up" data-delay="300" style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#" style="font-size:15.5px;font-weight:600;color:#131313;background:#90b410;padding:16px 26px;border-radius:999px" style-hover="background:#abcb3a;color:#131313">I'm looking for housing</a>
+          <a href="#join" style="font-size:15.5px;font-weight:600;color:#006eb3;padding:16px 24px;border-radius:999px;border:1px solid #006eb3" style-hover="background:#006eb3;color:#fff">Become a member</a>
+          <a href="#" style="font-size:15.5px;font-weight:600;color:#006eb3;padding:16px 12px;border-bottom:2px solid #cc6600;border-radius:0" style-hover="color:#b35900">Fund the work →</a>
+        </div>
+      </div>
+      <div style="position:relative;height:560px">
+        <div data-reveal="up" style="position:absolute;left:0;top:30px;width:60%;height:420px;border-radius:220px 220px 10px 10px;overflow:hidden">
+          <div data-speed="-0.06" style="width:100%;height:115%;background:url('./jimmy-dean-e5kv2yzywuy-unsplash-mshxemgg-re1a.jpg') center/cover #e5e5e5"></div>
+        </div>
+        <div data-reveal="up" data-delay="150" style="position:absolute;right:0;top:0;width:36%;height:260px;border-radius:10px;overflow:hidden">
+          <div data-speed="0.08" style="width:100%;height:115%;background:url('./marlene-celine-nordvik-5q1knujtjam-unspl-mshxmzec-8o00.jpg') center/cover #e5e5e5"></div>
+        </div>
+        <div data-reveal="up" data-delay="300" style="position:absolute;right:4%;bottom:0;width:40%;height:250px;border-radius:10px;overflow:hidden">
+          <div data-speed="0.14" style="width:100%;height:115%;background:url('./kabita-darlami-iarvfinwdq0-unsplash-mshx9lnp-zigf.jpg') center/cover #e5e5e5"></div>
+        </div>
+        <div data-reveal="pop" data-delay="600" style="position:absolute;left:-18px;bottom:70px;background:#cc6600;color:#131313;padding:16px 20px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(19,19,19,.45);animation:v10float 5s ease-in-out infinite">
+          <span style="display:block;font-family:'Newsreader',Georgia,serif;font-size:38px;line-height:1">62,000</span>
+          <span style="font-size:13.5px;font-weight:600">New Yorkers housed</span>
+        </div>
+        <div data-reveal="pop" data-delay="800" style="position:absolute;right:30%;top:270px;background:#fff;color:#006eb3;padding:14px 18px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(19,19,19,.35);animation:v10float 6s ease-in-out 1s infinite;display:flex;align-items:center;gap:12px">
+          <span style="width:38px;height:38px;border-radius:50%;background:#eef4dc;display:flex;align-items:center;justify-content:center;font-size:18px" aria-hidden="true">🔑</span>
+          <span style="font-size:14px;font-weight:600;line-height:1.3">Lease in your name.<br><span style="font-weight:500;color:#5c5c5c">Support down the hall.</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter CTA top and center (ChildHelp) -->
+  <section style="max-width:1400px;margin:0 auto;padding:0 48px 24px">
+    <div data-reveal="up" style="background:#f2f2f2;border-radius:20px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:20px">
+        <span style="width:56px;height:56px;border-radius:50%;background:#007dca;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+        </span>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-family:'Newsreader',Georgia,serif;font-size:28px;line-height:1.1;color:#007dca">From the field to your inbox</span>
+          <span style="font-size:15px;color:#4a4a4a">Policy alerts, funding deadlines and tenant stories. Twice a month.</span>
+        </div>
+      </div>
+      <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size:16px;font-weight:600;color:#5e7a00">✓ You're on the list. Watch for the next issue.</span>
+      </sc-if>
+      <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ subscribe }}" style="display:flex;gap:10px;flex-wrap:wrap">
+          <label for="v10email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+          <input id="v10email" type="email" required="" placeholder="you@example.org" style="font-size:16px;padding:15px 20px;border-radius:999px;border:1px solid #c8c8c8;background:#fff;width:300px;color:#131313">
+          <button type="submit" style="font-size:15.5px;font-weight:600;color:#131313;background:#90b410;padding:15px 26px;border-radius:999px;border:0" style-hover="background:#abcb3a">Subscribe</button>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- Impact infographic with count-up (WSFSSH) -->
+  <section style="max-width:1400px;margin:0 auto;padding:72px 48px 88px">
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px">
+      <div data-reveal="up" style="display:flex;flex-direction:column;gap:12px;border-top:4px solid #007dca;padding-top:22px">
+        <span data-count="62000" style="font-family:'Newsreader',Georgia,serif;font-size:clamp(44px,4.4vw,66px);line-height:1;color:#007dca;font-variant-numeric:tabular-nums">62,000</span>
+        <span style="font-size:15.5px;line-height:1.45;color:#4a4a4a">New Yorkers living in supportive housing today</span>
+      </div>
+      <div data-reveal="up" data-delay="120" style="display:flex;flex-direction:column;gap:12px;border-top:4px solid #cc6600;padding-top:22px">
+        <span style="font-family:'Newsreader',Georgia,serif;font-size:clamp(44px,4.4vw,66px);line-height:1;color:#007dca;font-variant-numeric:tabular-nums"><span data-count="200">200</span>+</span>
+        <span style="font-size:15.5px;line-height:1.45;color:#4a4a4a">nonprofit members, from Buffalo to Montauk</span>
+      </div>
+      <div data-reveal="up" data-delay="240" style="display:flex;flex-direction:column;gap:12px;border-top:4px solid #90b410;padding-top:22px">
+        <span data-count="35000" style="font-family:'Newsreader',Georgia,serif;font-size:clamp(44px,4.4vw,66px);line-height:1;color:#007dca;font-variant-numeric:tabular-nums">35,000</span>
+        <span style="font-size:15.5px;line-height:1.45;color:#4a4a4a">new homes committed by City and State since 2016</span>
+      </div>
+      <div data-reveal="up" data-delay="360" style="display:flex;flex-direction:column;gap:12px;border-top:4px solid #3c3b3b;padding-top:22px">
+        <span data-count="1988" data-plain="1" style="font-family:'Newsreader',Georgia,serif;font-size:clamp(44px,4.4vw,66px);line-height:1;color:#007dca;font-variant-numeric:tabular-nums">1988</span>
+        <span style="font-size:15.5px;line-height:1.45;color:#4a4a4a">the year providers first came together as one voice</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audience tabs that swap content (Kiva) -->
+  <section style="background:#3c3b3b;color:#fff">
+    <div style="max-width:1400px;margin:0 auto;padding:96px 48px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:36px">
+        <h2 data-reveal="up" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.02;letter-spacing:-.02em;margin:0;max-width:13em">Start with what you came for</h2>
+        <div role="tablist" aria-label="Choose a topic" style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+            <button type="button" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+        <sc-for list="{{ tabCards }}" as="c" hint-placeholder-count="3">
+          <a href="#" style="display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;color:#006eb3" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)">
+            <div style="height:220px;overflow:hidden;background:#e5e5e5"><div style="{{ c.img }}"></div></div>
+            <div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px">
+              <span style="{{ c.kickerStyle }}">{{ c.kicker }}</span>
+              <span style="font-family:'Newsreader',Georgia,serif;font-size:25px;line-height:1.18">{{ c.title }}</span>
+              <span style="font-size:15px;line-height:1.5;color:#4a4a4a">{{ c.body }}</span>
+              <span style="font-size:14.5px;font-weight:600;margin-top:6px">{{ c.cta }} →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hover-driven focus areas, color shifts per photo (Doris Duke) -->
+  <section style="{{ ideaBg }}">
+    <div class="v10two" style="max-width:1400px;margin:0 auto;padding:104px 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#006eb3;margin-bottom:14px">What we work on</span>
+        <sc-for list="{{ ideas }}" as="i" hint-placeholder-count="4">
+          <a href="#" onMouseEnter="{{ i.pick }}" onFocus="{{ i.pick }}" style="{{ i.style }}">
+            <span style="font-size:14px;font-weight:700;color:#006eb3;width:34px">{{ i.num }}</span>
+            <span style="font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,3vw,46px);line-height:1.05;flex:1">{{ i.title }}</span>
+            <span style="font-size:22px" aria-hidden="true">→</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="height:440px;border-radius:220px 220px 12px 12px;overflow:hidden;background:#e5e5e5"><div style="{{ idea.img }}"></div></div>
+        <p style="font-size:18px;line-height:1.6;color:#131313;margin:0;max-width:30em">{{ idea.body }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program cohort spotlight (Leadership Fellows / Urban Design Forum) -->
+  <section style="max-width:1400px;margin:0 auto;padding:104px 48px">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Programs</span>
+        <h2 data-reveal="up" data-delay="100" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.02;letter-spacing:-.02em;color:#007dca;margin:0">Meet the cohorts</h2>
+      </div>
+      <div role="tablist" aria-label="Choose a program" style="display:flex;gap:6px;background:#f2f2f2;padding:6px;border-radius:999px">
+        <sc-for list="{{ programs }}" as="p" hint-placeholder-count="2">
+          <button type="button" role="tab" aria-selected="{{ p.selected }}" onClick="{{ p.pick }}" style="{{ p.style }}">{{ p.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div class="v10two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px;align-items:start">
+      <div style="{{ prog.cardStyle }}">
+        <span style="font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.85">{{ prog.cohort }}</span>
+        <span style="font-family:'Newsreader',Georgia,serif;font-size:40px;line-height:1.02">{{ prog.name }}</span>
+        <p style="font-size:16.5px;line-height:1.6;margin:0;opacity:.92">{{ prog.body }}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <a href="#" style="font-size:14.5px;font-weight:600;color:#006eb3;background:#fff;padding:12px 20px;border-radius:999px" style-hover="background:#abcb3a;color:#131313">About the program</a>
+          <a href="#" style="font-size:14.5px;font-weight:600;color:inherit;padding:12px 6px;border-bottom:2px solid currentColor;border-radius:0" style-hover="opacity:.8">Past cohorts: 2025 · 2024 →</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px">
+        <sc-for list="{{ prog.fellows }}" as="f" hint-placeholder-count="8">
+          <a href="#" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;color:#006eb3" style-hover="color:#b35900">
+            <span style="{{ f.avatar }}">{{ f.initials }}</span>
+            <span style="font-size:15.5px;font-weight:600">{{ f.name }}</span>
+            <span style="font-size:13px;line-height:1.35;color:#5c5c5c">{{ f.org }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- History timeline (WSFSSH / MAS / Urban Pathways) -->
+  <section id="history" style="background:#f2f2f2">
+    <div style="max-width:1400px;margin:0 auto;padding:104px 48px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px">
+        <h2 data-reveal="up" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.02;letter-spacing:-.02em;color:#007dca;margin:0">Our history</h2>
+        <a href="#" style="font-size:15px;font-weight:600;color:#006eb3;padding-bottom:4px;border-bottom:2px solid #cc6600" style-hover="color:#b35900">The full timeline →</a>
+      </div>
+      <div ref="{{ lineWrapRef }}" style="position:relative;margin:0 22px">
+        <div style="position:absolute;left:0;right:0;top:21px;height:3px;background:#d6d6d6;border-radius:3px"></div>
+        <div ref="{{ lineRef }}" style="{{ lineFill }}"></div>
+        <div style="position:relative;display:flex;justify-content:space-between">
+          <sc-for list="{{ years }}" as="y" hint-placeholder-count="5">
+            <button type="button" onClick="{{ y.pick }}" aria-pressed="{{ y.selected }}" style="background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:12px;color:#006eb3">
+              <span style="{{ y.dot }}"></span>
+              <span style="{{ y.labelStyle }}">{{ y.year }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="v10two" style="margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center;background:#fff;border-radius:20px;overflow:hidden">
+        <div style="height:340px;background:#e5e5e5"><div style="{{ chapter.img }}"></div></div>
+        <div style="padding:36px 48px 36px 0;display:flex;flex-direction:column;gap:14px">
+          <span style="font-family:'Newsreader',Georgia,serif;font-size:60px;line-height:1;color:#cc6600">{{ chapter.year }}</span>
+          <span style="font-family:'Newsreader',Georgia,serif;font-size:32px;line-height:1.1;color:#007dca">{{ chapter.title }}</span>
+          <p style="font-size:17px;line-height:1.62;color:#3c3b3b;margin:0;max-width:32em">{{ chapter.body }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership: benefits accordion, steps, inquiry form (National Council) -->
+  <section id="join" style="max-width:1400px;margin:0 auto;padding:104px 48px">
+    <div class="v10two" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Membership</span>
+        <h2 data-reveal="up" data-delay="100" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.04;letter-spacing:-.02em;color:#007dca;margin:0;text-wrap:balance">Why 200+ providers belong to the Network</h2>
+        <div style="display:flex;flex-direction:column;margin-top:8px">
+          <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="5">
+            <div style="border-top:1px solid #dcdcdc">
+              <button type="button" onClick="{{ b.toggle }}" aria-expanded="{{ b.open }}" style="width:100%;background:none;border:0;padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;color:#006eb3">
+                <span style="font-size:20px;font-weight:600">{{ b.title }}</span>
+                <span style="{{ b.iconStyle }}" aria-hidden="true">+</span>
+              </button>
+              <sc-if value="{{ b.open }}" hint-placeholder-val="{{ false }}">
+                <p style="font-size:16.5px;line-height:1.62;color:#4a4a4a;margin:0 0 24px;max-width:34em">{{ b.body }}</p>
+              </sc-if>
+            </div>
+          </sc-for>
+          <div style="border-top:1px solid #dcdcdc"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div data-reveal="up" style="display:flex;flex-direction:column;gap:18px">
+          <span style="font-family:'Newsreader',Georgia,serif;font-size:30px;color:#007dca">How to join</span>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+            <div style="background:#faeee2;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Newsreader',Georgia,serif;font-size:34px;line-height:1;color:#cc6600">1</span><span style="font-size:15px;font-weight:600;color:#006eb3">Send an inquiry</span><span style="font-size:13.5px;line-height:1.4;color:#4a4a4a">The form below takes two minutes</span></div>
+            <div style="background:#e5f2fa;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Newsreader',Georgia,serif;font-size:34px;line-height:1;color:#007dca">2</span><span style="font-size:15px;font-weight:600;color:#006eb3">Talk with our team</span><span style="font-size:13.5px;line-height:1.4;color:#4a4a4a">We'll walk you through dues and benefits</span></div>
+            <div style="background:#eef4dc;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Newsreader',Georgia,serif;font-size:34px;line-height:1;color:#5e7a00">3</span><span style="font-size:15px;font-weight:600;color:#006eb3">Get started</span><span style="font-size:13.5px;line-height:1.4;color:#4a4a4a">Member login, guide and directory listing</span></div>
+          </div>
+        </div>
+        <div data-reveal="up" data-delay="150" style="background:#006eb3;color:#fff;border-radius:20px;padding:32px">
+          <sc-if value="{{ inquirySent }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;padding:30px 0">
+              <span style="font-family:'Newsreader',Georgia,serif;font-size:30px">Thank you.</span>
+              <span style="font-size:16px;color:#e0e0e0">Our membership team will be in touch within a week.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ inquiryOpen }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ sendInquiry }}" style="display:flex;flex-direction:column;gap:16px">
+              <span style="font-family:'Newsreader',Georgia,serif;font-size:28px">Membership inquiry</span>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:#fff">Organization<input required="" type="text" style="font-size:15.5px;padding:13px 14px;border-radius:10px;border:0;color:#131313"></label>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:#fff">Work email<input required="" type="email" style="font-size:15.5px;padding:13px 14px;border-radius:10px;border:0;color:#131313"></label>
+              </div>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:#fff">Region
+                <select style="font-size:15.5px;padding:13px 14px;border-radius:10px;border:0;color:#131313;background:#fff">
+                  <option>New York City</option><option>Long Island</option><option>Hudson Valley</option><option>Capital Region</option><option>Central New York</option><option>Western New York</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:#fff">Anything we should know?<textarea rows="3" style="font-size:15.5px;padding:13px 14px;border-radius:10px;border:0;color:#131313;resize:vertical"></textarea></label>
+              <button type="submit" style="align-self:flex-start;font-size:15.5px;font-weight:600;color:#131313;background:#90b410;padding:15px 26px;border-radius:999px;border:0" style-hover="background:#abcb3a">Send inquiry</button>
+            </form>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- Member logo wall (CoLabs) -->
+    <div style="margin-top:88px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+        <span style="font-family:'Newsreader',Georgia,serif;font-size:30px;color:#007dca">A few of our members</span>
+        <a href="#" style="font-size:15px;font-weight:600;color:#006eb3;padding-bottom:4px;border-bottom:2px solid #cc6600" style-hover="color:#b35900">Browse the member directory →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px">
+        <sc-for list="{{ logos }}" as="l" hint-placeholder-count="11">
+          <a href="#" data-reveal="pop" data-delay="{{ l.delay }}" aria-label="{{ l.name }}" style="height:120px;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:20px;filter:grayscale(1);opacity:.8;transition:filter .3s, opacity .3s, transform .3s" style-hover="filter:none;opacity:1;transform:translateY(-3px)">
+            <img src="{{ l.src }}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+          </a>
+        </sc-for>
+        <a href="#" style="height:120px;background:#006eb3;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff" style-hover="background:#abcb3a;color:#131313">
+          <span style="font-family:'Newsreader',Georgia,serif;font-size:32px;line-height:1">+190</span>
+          <span style="font-size:13.5px;font-weight:600">more members</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- News & press hits (NYLPI) + upcoming events (Alliance) -->
+  <section id="news" style="border-top:1px solid #e5e5e5">
+    <div class="v10two" style="max-width:1400px;margin:0 auto;padding:96px 48px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+          <h2 data-reveal="up" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1;letter-spacing:-.02em;color:#007dca;margin:0">In the news</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" aria-label="Filter news">
+            <sc-for list="{{ newsFilters }}" as="n" hint-placeholder-count="4">
+              <button type="button" onClick="{{ n.pick }}" aria-pressed="{{ n.selected }}" style="{{ n.style }}">{{ n.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ news }}" as="n" hint-placeholder-count="5">
+            <a href="#" style="display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 0;border-top:1px solid #dcdcdc;color:#006eb3" style-hover="color:#b35900">
+              <span style="{{ n.tagStyle }}">{{ n.type }}</span>
+              <span style="display:flex;flex-direction:column;gap:5px"><span style="font-size:19px;font-weight:600;line-height:1.3">{{ n.title }}</span><span style="font-size:14px;color:#5c5c5c">{{ n.meta }}</span></span>
+              <span style="display:flex;gap:8px" aria-hidden="true"><span style="width:34px;height:34px;border-radius:50%;border:1px solid #cfcfcf;display:flex;align-items:center;justify-content:center;font-size:14px">↗</span></span>
+            </a>
+          </sc-for>
+        </div>
+        <a href="#" style="align-self:flex-start;font-size:15px;font-weight:600;color:#006eb3;padding-bottom:4px;border-bottom:2px solid #cc6600" style-hover="color:#b35900">All news and press →</a>
+      </div>
+      <div id="events" style="display:flex;flex-direction:column;gap:20px">
+        <span style="font-family:'Newsreader',Georgia,serif;font-size:32px;color:#007dca">Upcoming events</span>
+        <a href="#" data-reveal="up" style="display:flex;gap:18px;align-items:center;background:#faeee2;border-radius:16px;padding:18px;color:#006eb3" style-hover="background:#f5dcc4">
+          <span style="width:72px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:12px;padding:8px 0"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#b35900">JAN</span><span style="font-family:'Newsreader',Georgia,serif;font-size:32px;line-height:1">14</span></span>
+          <span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;font-weight:600">Funding Guide webinar: the 2027 cycle</span><span style="font-size:14px;color:#4a4a4a">Online · 11:00am · Members</span></span>
+        </a>
+        <a href="#" data-reveal="up" data-delay="120" style="display:flex;gap:18px;align-items:center;background:#e5f2fa;border-radius:16px;padding:18px;color:#006eb3" style-hover="background:#cfe6f5">
+          <span style="width:72px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:12px;padding:8px 0"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#006eb3">FEB</span><span style="font-family:'Newsreader',Georgia,serif;font-size:32px;line-height:1">05</span></span>
+          <span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;font-weight:600">Albany Advocacy Day</span><span style="font-size:14px;color:#4a4a4a">State Capitol · Full day · Open to all</span></span>
+        </a>
+        <a href="#" data-reveal="up" data-delay="240" style="display:flex;gap:18px;align-items:center;background:#eef4dc;border-radius:16px;padding:18px;color:#006eb3" style-hover="background:#e0ebc2">
+          <span style="width:72px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:12px;padding:8px 0"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#5e7a00">MAY</span><span style="font-family:'Newsreader',Georgia,serif;font-size:32px;line-height:1">20</span></span>
+          <span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;font-weight:600">Annual Supportive Housing Conference</span><span style="font-size:14px;color:#4a4a4a">New York City · Two days · Registration opens soon</span></span>
+        </a>
+        <a href="#" style="align-self:flex-start;font-size:15px;font-weight:600;color:#006eb3;padding-bottom:4px;border-bottom:2px solid #cc6600;margin-top:4px" style-hover="color:#b35900">Full calendar →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resource library: photo headers + filter (UHAB / CoLabs / MAS / Shade UK) -->
+  <section style="background:#f2f2f2">
+    <div style="max-width:1400px;margin:0 auto;padding:96px 48px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Resource library</span>
+          <h2 data-reveal="up" data-delay="100" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.02;letter-spacing:-.02em;color:#007dca;margin:0">Reports, guides and toolkits</h2>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cfcfcf;border-radius:999px;padding:12px 20px;min-width:300px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the library</span>
+          <input type="search" placeholder="Search the library" style="border:0;outline:0;font-size:15.5px;flex:1;background:transparent;color:#131313">
+        </label>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px">
+        <sc-for list="{{ resCats }}" as="r" hint-placeholder-count="4">
+          <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.selected }}" style="{{ r.style }}">
+            <span style="{{ r.img }}"></span>
+            <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,19,19,0) 30%,rgba(19,19,19,.88))"></span>
+            <span style="position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:end;color:#fff;text-align:left"><span style="font-family:'Newsreader',Georgia,serif;font-size:24px;line-height:1.05">{{ r.label }}</span><span style="font-size:13px;font-weight:600">{{ r.count }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+        <sc-for list="{{ resources }}" as="r" hint-placeholder-count="6">
+          <a href="#" style="background:#fff;border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;color:#006eb3;border:1px solid #e5e5e5" style-hover="border-color:#006eb3">
+            <span style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5c5c5c"><span>{{ r.cat }}</span><span>{{ r.year }}</span></span>
+            <span style="font-family:'Newsreader',Georgia,serif;font-size:22px;line-height:1.2">{{ r.title }}</span>
+            <span style="font-size:14px;font-weight:600;color:#006eb3;margin-top:auto">{{ r.action }} →</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram embed (BCS) -->
+  <section style="max-width:1400px;margin:0 auto;padding:96px 48px">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 data-reveal="up" style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(32px,3vw,46px);line-height:1;letter-spacing:-.02em;color:#007dca;margin:0">Follow along on Instagram</h2>
+        <span style="font-size:15px;color:#4a4a4a">Live feed embed. Posts below are placeholders.</span>
+      </div>
+      <a href="#" style="font-size:15px;font-weight:600;color:#131313;background:#90b410;padding:13px 22px;border-radius:999px" style-hover="background:#abcb3a;color:#131313">@shnny on Instagram</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">
+      <sc-for list="{{ insta }}" as="p" hint-placeholder-count="6">
+        <a href="#" data-reveal="pop" data-delay="{{ p.delay }}" aria-label="{{ p.alt }}" style="position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;display:block;background:#e5e5e5">
+          <span style="{{ p.img }}"></span>
+          <span style="position:absolute;inset:0;background:rgba(0,110,179,.9);color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s" style-hover="opacity:1">♥ {{ p.likes }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer style="background:#3c3b3b;color:#e0e0e0">
+    <div style="max-width:1400px;margin:0 auto;padding:64px 48px 32px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <img src="./shnny-logo.png" alt="The Network" style="height:44px;width:auto;align-self:flex-start;filter:brightness(0) invert(1)">
+        <p style="font-size:14.5px;line-height:1.6;color:#c8c8c8;margin:0;max-width:24em">Supportive Housing Network of New York, representing over 200 nonprofits that develop and operate supportive housing.</p>
+      </div>
+      <nav aria-label="Get help" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#abcb3a">Get help</span><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Find housing</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Eligibility</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Tenant FAQs</a></nav>
+      <nav aria-label="Members" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#abcb3a">Members</span><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Directory</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Funding Guide</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Member login</a></nav>
+      <nav aria-label="Organization" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#abcb3a">The Network</span><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">About</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Jobs</a><a href="#" style="font-size:15px;color:#e0e0e0" style-hover="color:#abcb3a">Contact</a></nav>
+    </div>
+    <div style="max-width:1400px;margin:0 auto;padding:20px 48px 32px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <span style="font-size:13px;color:#c8c8c8">Copyright ©2026, Supportive Housing Network of New York</span>
+      <span style="font-size:13px;color:#c8c8c8">News, events, fellows and resources are placeholders</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400}}'>
+const IMG = {
+  apt: "./apartment-life-ehi4kw4el7k-unsplash-mshxfblv-1d1m.jpg",
+  brooke: "./brooke-cagle-g1kr4ozfoac-unsplash-mshxbg3w-duxu.jpg",
+  dwayne: "./dwayne-joe-2t71e1j9tls-unsplash-mshxjeec-2jen.jpg",
+  jdE: "./jimmy-dean-e5kv2yzywuy-unsplash-mshxemgg-re1a.jpg",
+  jdQ: "./jimmy-dean-qngdf0kggb4-unsplash-mshxa0d7-mq3t.jpg",
+  john: "./john-moeses-bauan-6ner152cc6c-unsplash-mshxogln-xl3w.jpg",
+  josh: "./josh-olalde-x1p1_ednnok-unsplash-mshxaty2-vbao.jpg",
+  kabita: "./kabita-darlami-iarvfinwdq0-unsplash-mshx9lnp-zigf.jpg",
+  mario: "./mario-ame-3l_tp9lvb58-unsplash-mshxft00-tnap.jpg",
+  marlene: "./marlene-celine-nordvik-5q1knujtjam-unspl-mshxmzec-8o00.jpg",
+  ishak: "./md-ishak-rahman-nq_0mz9yajy-unsplash-mshxkmwp-fnsw.jpg",
+  patrick: "./patrick-perkins-3wyldrjxh-e-unsplash-mshxim4p-d4bo.jpg",
+  romain: "./romain-gal-byjzipkwth4-unsplash-mshxlfhm-zovv.jpg",
+  samuel: "./samuel-lopez-cruz-shle7_nqlpm-unsplash-mshxmc40-uozl.jpg",
+  vitaly: "./vitaly-gariev-74p16le3c-e-unsplash-mshxe48c-jww9.jpg"
+};
+const bg = (src, extra) => `display:block;width:100%;height:100%;background:url('${src}') center/cover #e5e5e5;${extra || ""}`;
+const zoomBg = src => bg(src, "transition:transform .8s cubic-bezier(.2,.7,.2,1)");
+
+const BREAKING = [
+  "State budget proposal includes new funding for supportive housing services",
+  "Network testifies before City Council on rental assistance for tenants",
+  "Funding Guide updated: four new State and City programs now open"
+];
+
+const MEGA = {
+  who: { title: "Who we are", blurb: "The membership association for New York's supportive housing providers since 1988.", items: [
+    { label: "Mission & history", desc: "From six providers to a statewide movement", img: IMG.jdQ },
+    { label: "Staff & board", desc: "The people behind the policy and programs", img: IMG.brooke },
+    { label: "Annual reports", desc: "What we did this year, and the numbers", img: IMG.patrick } ] },
+  what: { title: "What we do", blurb: "We advocate, train, fund-find and tell the story of supportive housing.", items: [
+    { label: "Policy & campaigns", desc: "City, State and federal advocacy", img: IMG.romain },
+    { label: "Programs & cohorts", desc: "RELISH and the Safety & Well-Being Initiative", img: IMG.marlene },
+    { label: "Research & evidence", desc: "The proof that supportive housing works", img: IMG.vitaly } ] }
+};
+const NAV = [
+  { key: "who", label: "Who we are" }, { key: "what", label: "What we do" },
+  { key: null, label: "Members" }, { key: null, label: "News & events" }, { key: null, label: "Resources" }
+];
+
+const TABS = [
+  { label: "Featured", cards: [
+    { kicker: "Tenant story", color: "#b35900", title: "“I had my own keys for the first time in nine years.”", body: "Marcus moved from a shelter in the South Bronx to an apartment with a case manager down the hall.", cta: "Read his story", img: IMG.josh },
+    { kicker: "Campaign", color: "#006eb3", title: "The next City–State agreement", body: "Demand still outpaces supply. Here's what we're asking Albany and City Hall for.", cta: "See the campaign", img: IMG.romain },
+    { kicker: "Report", color: "#5e7a00", title: "Supportive housing saves public dollars", body: "A summary of the research on shelter, hospital and jail costs avoided.", cta: "Read the summary", img: IMG.vitaly } ] },
+  { label: "Seeking housing", cards: [
+    { kicker: "Start here", color: "#b35900", title: "Do I qualify?", body: "Who supportive housing is for, explained in plain language.", cta: "Check eligibility", img: IMG.kabita },
+    { kicker: "Step by step", color: "#b35900", title: "Apply in New York City", body: "Who to call, what to bring, and what happens next.", cta: "See the steps", img: IMG.dwayne },
+    { kicker: "Statewide", color: "#b35900", title: "Apply elsewhere in the state", body: "Contacts for every region outside the five boroughs.", cta: "Find your region", img: IMG.apt } ] },
+  { label: "Members", cards: [
+    { kicker: "Funding Guide", color: "#006eb3", title: "Open funding, filtered your way", body: "Every City, State and federal program, by agency and status.", cta: "Open the guide", img: IMG.patrick },
+    { kicker: "Training", color: "#006eb3", title: "Trainings & webinars", body: "Practical sessions for front-line staff and executive teams.", cta: "See the schedule", img: IMG.brooke },
+    { kicker: "Jobs", color: "#006eb3", title: "Post a job", body: "Reach thousands of people who want to work in supportive housing.", cta: "Post an opening", img: IMG.ishak } ] },
+  { label: "Funders", cards: [
+    { kicker: "The evidence", color: "#5e7a00", title: "Does it work?", body: "Three decades of research on housing stability and health.", cta: "See the evidence", img: IMG.vitaly },
+    { kicker: "Give", color: "#5e7a00", title: "Donate", body: "Fund advocacy and training that reaches 200+ organizations.", cta: "Make a gift", img: IMG.mario },
+    { kicker: "Partner", color: "#5e7a00", title: "Sponsor the conference", body: "Put your name behind the field's largest annual gathering.", cta: "Sponsorship options", img: IMG.samuel } ] },
+  { label: "Policy", cards: [
+    { kicker: "State", color: "#006eb3", title: "Our Albany agenda", body: "Budget asks, bills we support, and how to weigh in.", cta: "Read the agenda", img: IMG.romain },
+    { kicker: "City", color: "#006eb3", title: "City Council priorities", body: "Rental assistance, services funding and siting.", cta: "See priorities", img: IMG.john },
+    { kicker: "Act", color: "#006eb3", title: "Take action", body: "Send a letter to your representatives in two minutes.", cta: "Take action", img: IMG.jdE } ] }
+];
+
+const IDEAS = [
+  { title: "Getting people housed", bg: "#faeee2", img: IMG.dwayne, body: "We work to make the path into supportive housing shorter and fairer, from eligibility rules to how apartments are matched." },
+  { title: "Funding that lasts", bg: "#e5f2fa", img: IMG.patrick, body: "Capital, operating and service dollars all have to line up. We track every program and push for rates that cover real costs." },
+  { title: "A stronger workforce", bg: "#eef4dc", img: IMG.ishak, body: "Case managers and building staff are the support in supportive housing. We fight for wages and training that keep them." },
+  { title: "Safe, well-run buildings", bg: "#f2f2f2", img: IMG.jdQ, body: "Through the Safety & Well-Being Initiative, members share what works to keep tenants and staff safe." }
+];
+
+const PROGRAMS = [
+  { label: "RELISH", name: "RELISH", cohort: "2026 cohort", bg: "#006eb3", fg: "#fff",
+    body: "A leadership program for emerging leaders at member organizations. Each cohort meets through the year to build skills, take on a project and grow a peer network.",
+    fellows: [["Aisha Grant","CAMBA"],["Luis Ortega","Comunilife"],["Mei Chen","Breaking Ground"],["Daniel Ruiz","HELP USA"],["Tamara Brooks","Jericho Project"],["Kwame Mensah","The Fortune Society"],["Sofia Alvarez","Housing Works"],["Jordan Lee","Goddard Riverside"]] },
+  { label: "Safety & Well-Being", name: "Safety & Well-Being Initiative", cohort: "Year four cohort", bg: "#90b410", fg: "#131313",
+    body: "Member teams work together on practical ways to keep buildings safe and tenants well, and share what they learn with the whole Network.",
+    fellows: [["Grace Kim","Covenant House New York"],["Marcus Hill","Samaritan Daytop Village"],["Nadia Farah","New Destiny Housing"],["Peter Novak","CAMBA"],["Rosa Diaz","Comunilife"],["Andre Wallace","Breaking Ground"],["Hannah Cole","HELP USA"],["Omar Said","Jericho Project"]] }
+];
+const AV = ["#007dca","#cc6600","#5e7a00","#3c3b3b","#006eb3","#b35900"];
+
+const CH = [
+  { year: "1988", img: IMG.jdQ, title: "Providers find one voice", body: "A small group of nonprofit housing providers form the Network to speak for supportive housing in City Hall and Albany." },
+  { year: "1990", img: IMG.brooke, title: "New York, New York", body: "The first City–State agreement commits to supportive housing for homeless New Yorkers with serious mental illness, a model the country would go on to copy." },
+  { year: "2005", img: IMG.john, title: "Widening the door", body: "The third agreement extends eligibility to families, young adults aging out of foster care, and people in recovery." },
+  { year: "2016", img: IMG.romain, title: "The 35,000-unit campaign", body: "After a coalition campaign of hundreds of organizations, the City and State pledge 35,000 new homes over fifteen years." },
+  { year: "Today", img: IMG.jdE, title: "The next agreement", body: "Demand still outpaces supply. The Network and its members are pushing for the commitments that carry New York into its next chapter." }
+];
+
+const BENEFITS = [
+  { title: "A voice in City Hall and Albany", body: "We bring members' experience to budget negotiations, legislation and agency rules, and tell you when to weigh in." },
+  { title: "The Funding Guide", body: "Every open City, State and federal funding program in one place, with the Network's notes on who can apply." },
+  { title: "Training and peer learning", body: "Webinars, convenings and cohort programs like RELISH and the Safety & Well-Being Initiative." },
+  { title: "Discounts on the conference and jobs board", body: "Member rates for the Annual Conference and free job postings." },
+  { title: "A listing in the member directory", body: "Funders, partners and people seeking housing can find your organization by region and population served." }
+];
+
+const NEWS = [
+  { type: "Press", title: "Supportive housing providers warn of staffing crisis", meta: "City & State · Dec 2, 2026" },
+  { type: "Network", title: "Network welcomes eleven new member organizations", meta: "Network news · Nov 28, 2026" },
+  { type: "Policy", title: "What the executive budget means for services funding", meta: "Policy update · Nov 20, 2026" },
+  { type: "Press", title: "Op-ed: Housing is health care, and New York knows it", meta: "Times Union · Nov 14, 2026" },
+  { type: "Network", title: "Meet the 2026 RELISH cohort", meta: "Network news · Nov 6, 2026" },
+  { type: "Policy", title: "Comments submitted on proposed eligibility rule changes", meta: "Policy update · Oct 30, 2026" }
+];
+const TAG = { Press: ["#faeee2","#9a4b00"], Network: ["#e5f2fa","#005f99"], Policy: ["#eef4dc","#4a6200"] };
+
+const RES_CATS = [
+  { key: "Reports", img: IMG.vitaly }, { key: "Toolkits", img: IMG.brooke },
+  { key: "Funding guides", img: IMG.patrick }, { key: "Webinars", img: IMG.ishak }
+];
+const RES = [
+  { cat: "Reports", year: "2026", title: "The cost of waiting: supportive housing demand in New York", action: "Download PDF" },
+  { cat: "Reports", year: "2025", title: "Annual report: a year of building", action: "Download PDF" },
+  { cat: "Reports", year: "2024", title: "Workforce survey: wages and turnover across the field", action: "Download PDF" },
+  { cat: "Toolkits", year: "2026", title: "Community engagement toolkit for new buildings", action: "Open toolkit" },
+  { cat: "Toolkits", year: "2025", title: "Tenant safety planning: a practical guide", action: "Open toolkit" },
+  { cat: "Funding guides", year: "2027", title: "Funding Guide: City capital programs", action: "Open guide" },
+  { cat: "Funding guides", year: "2027", title: "Funding Guide: State service contracts", action: "Open guide" },
+  { cat: "Webinars", year: "2026", title: "Recording: navigating the new referral system", action: "Watch" },
+  { cat: "Webinars", year: "2026", title: "Recording: trauma-informed property management", action: "Watch" }
+];
+
+const LOGOS = [
+  ["breaking-ground.svg","Breaking Ground"],["camba.png","CAMBA"],["comunilife.svg","Comunilife"],
+  ["covenant-house-ny.png","Covenant House New York"],["fortune-society.png","The Fortune Society"],
+  ["goddard-riverside.svg","Goddard Riverside"],["help-usa.png","HELP USA"],["housing-works.png","Housing Works"],
+  ["jericho-project.png","Jericho Project"],["new-destiny-housing.svg","New Destiny Housing"],
+  ["samaritan-daytop-village.webp","Samaritan Daytop Village"]
+].map(([f, name], i) => ({ src: "./logos/" + f, name, delay: String(i * 50) }));
+
+const INSTA = [
+  [IMG.mario, "Rooftop garden day", 214], [IMG.samuel, "Ribbon cutting in the Bronx", 388], [IMG.apt, "New apartments in Queens", 176],
+  [IMG.josh, "Tenant story", 291], [IMG.marlene, "Advocacy Day in Albany", 157], [IMG.john, "Conference highlights", 342]
+].map(([src, alt, likes], i) => ({ img: bg(src, "position:absolute;inset:0"), alt, likes, delay: String(i * 70) }));
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+class Component extends DCLogic {
+  state = { b: 0, mega: null, tab: 0, idea: 0, prog: 0, year: 0, open: 0, news: "All", res: null, subscribed: false, inquiry: false, lineIn: false };
+  // The dc runtime calls componentDidUpdate with prevProps only, so keep our own previous-state snapshot.
+  seenState = this.state;
+  tickRef = React.createRef(); lineRef = React.createRef(); lineWrapRef = React.createRef();
+
+  componentDidMount() {
+    this.rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.timer = setInterval(() => this.setState(s => ({ b: (s.b + 1) % BREAKING.length })), 5000);
+    this.setupMotion();
+    this.onScroll = () => { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.parallax(); }); };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.parallax();
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer); window.removeEventListener("scroll", this.onScroll);
+    this.io && this.io.disconnect(); this.cio && this.cio.disconnect(); this.lio && this.lio.disconnect();
+  }
+  componentDidUpdate() {
+    const prev = this.seenState;
+    this.seenState = this.state;
+    if (prev.b !== this.state.b && this.tickRef.current && !this.rm)
+      this.tickRef.current.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "ease-out" });
+  }
+  parallax() {
+    if (this.rm) return;
+    const vh = window.innerHeight;
+    document.querySelectorAll("[data-speed]").forEach(el => {
+      const b = el.getBoundingClientRect(), off = (b.top + b.height / 2 - vh / 2) * +el.dataset.speed;
+      el.style.transform = `translateY(${off}px)`;
+    });
+  }
+  setupMotion() {
+    if (!this.rm) {
+      const els = [...document.querySelectorAll("[data-reveal]")];
+      els.forEach(el => {
+        const d = +(el.dataset.delay || 0), k = el.dataset.reveal;
+        el.style.opacity = "0";
+        el.style.transform = k === "pop" ? "scale(.85)" : "translateY(36px)";
+        el.style.transition = `opacity .9s cubic-bezier(.2,.7,.2,1) ${d}ms, transform 1s cubic-bezier(.2,.9,.25,1.15) ${d}ms`;
+      });
+      this.io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.style.opacity = "1"; e.target.style.transform = "none"; this.io.unobserve(e.target);
+      }), { threshold: 0.12 });
+      els.forEach(el => this.io.observe(el));
+      this.cio = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        this.cio.unobserve(e.target); this.countUp(e.target);
+      }), { threshold: 0.5 });
+      document.querySelectorAll("[data-count]").forEach(el => this.cio.observe(el));
+    }
+    this.lio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { this.setState({ lineIn: true }); this.lio.disconnect(); } }), { threshold: 0.4 });
+    if (this.lineWrapRef.current) this.lio.observe(this.lineWrapRef.current); else this.setState({ lineIn: true });
+  }
+  countUp(el) {
+    const end = +el.dataset.count, plain = !!el.dataset.plain, start = plain ? end - 38 : 0, t0 = performance.now(), dur = 1600;
+    const fmt = n => plain ? String(n) : n.toLocaleString("en-US");
+    const step = t => {
+      const p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(start + (end - start) * e));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  renderVals() {
+    const s = this.state;
+    const pill = (on, dark) => dark
+      ? `font-size:14.5px;font-weight:600;padding:11px 18px;border-radius:999px;border:1px solid ${on ? "#90b410" : "rgba(255,255,255,.35)"};background:${on ? "#90b410" : "transparent"};color:${on ? "#131313" : "#fff"}`
+      : `font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid ${on ? "#006eb3" : "#cfcfcf"};background:${on ? "#006eb3" : "#fff"};color:${on ? "#fff" : "#006eb3"}`;
+
+    const nav = NAV.map(n => ({
+      label: n.label + (n.key ? " ▾" : ""),
+      open: () => this.setState({ mega: n.key }),
+      style: `font-size:15px;font-weight:600;padding:10px 14px;border-radius:999px;color:#006eb3;background:${s.mega && s.mega === n.key ? "#f2f2f2" : "transparent"}`
+    }));
+    const m = s.mega ? MEGA[s.mega] : MEGA.who;
+    const mega = { ...m, items: m.items.map(it => ({ ...it, img: zoomBg(it.img) })) };
+
+    const tabs = TABS.map((t, i) => ({ label: t.label, selected: String(i === s.tab), pick: () => this.setState({ tab: i }), style: pill(i === s.tab, true) }));
+    const tabCards = TABS[s.tab].cards.map(c => ({ ...c, img: zoomBg(c.img), kickerStyle: `font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:${c.color}` }));
+
+    const ideas = IDEAS.map((d, i) => ({
+      ...d, num: "0" + (i + 1), pick: () => this.setState({ idea: i }),
+      style: `display:flex;align-items:center;gap:18px;padding:20px 0;border-top:1px solid rgba(19,19,19,.18);color:#006eb3;opacity:${i === s.idea ? 1 : .55};transition:opacity .3s, padding .3s;padding-left:${i === s.idea ? 14 : 0}px`
+    }));
+    const I = IDEAS[s.idea];
+    const ideaBg = `background:${I.bg};transition:background-color .6s ease`;
+    const idea = { body: I.body, img: bg(I.img, "transition:background-image .4s") };
+
+    const P = PROGRAMS[s.prog];
+    const programs = PROGRAMS.map((p, i) => ({ label: p.label, selected: String(i === s.prog), pick: () => this.setState({ prog: i }),
+      style: `font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:999px;border:0;background:${i === s.prog ? "#006eb3" : "transparent"};color:${i === s.prog ? "#fff" : "#006eb3"}` }));
+    const prog = { ...P,
+      cardStyle: `background:${P.bg};color:${P.fg};border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px;transition:background-color .4s`,
+      fellows: P.fellows.map(([name, org], i) => ({ name, org,
+        initials: name.split(" ").map(w => w[0]).join(""),
+        avatar: `width:88px;height:88px;border-radius:50%;background:${AV[(i + s.prog) % AV.length]};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',Georgia,serif;font-size:30px;box-shadow:0 0 0 4px #fff, 0 0 0 5px #dcdcdc` })) };
+
+    const years = CH.map((c, i) => ({ year: c.year, selected: String(i === s.year), pick: () => this.setState({ year: i }),
+      dot: `width:${i === s.year ? 44 : 30}px;height:${i === s.year ? 44 : 30}px;margin-top:${i === s.year ? 0 : 7}px;margin-bottom:${i === s.year ? 0 : 7}px;border-radius:50%;background:${i <= s.year ? "#007dca" : "#fff"};border:3px solid #007dca;transition:all .35s;box-shadow:${i === s.year ? "0 0 0 6px rgba(204,102,0,.35)" : "none"}`,
+      labelStyle: `font-family:'Newsreader',Georgia,serif;font-size:${i === s.year ? 28 : 22}px;color:${i === s.year ? "#cc6600" : "#007dca"};transition:all .3s` }));
+    const lineFill = `position:absolute;left:0;top:21px;height:3px;background:#007dca;border-radius:3px;transition:width 1.4s cubic-bezier(.6,0,.2,1);width:${s.lineIn ? (s.year / (CH.length - 1)) * 100 : 0}%`;
+    const chapter = { ...CH[s.year], img: bg(CH[s.year].img) };
+
+    const benefits = BENEFITS.map((b, i) => ({ ...b, open: i === s.open,
+      toggle: () => this.setState({ open: s.open === i ? -1 : i }),
+      iconStyle: `width:36px;height:36px;flex-shrink:0;border-radius:50%;border:1px solid #006eb3;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;background:${i === s.open ? "#006eb3" : "transparent"};color:${i === s.open ? "#fff" : "#006eb3"};transform:rotate(${i === s.open ? 45 : 0}deg);transition:all .3s` }));
+
+    const newsFilters = ["All", "Press", "Network", "Policy"].map(f => ({ label: f === "Press" ? "Press hits" : f === "Network" ? "Network news" : f === "Policy" ? "Policy updates" : "All",
+      selected: String(s.news === f), pick: () => this.setState({ news: f }), style: pill(s.news === f, false) }));
+    const news = NEWS.filter(n => s.news === "All" || n.type === s.news).slice(0, 5).map(n => ({ ...n,
+      tagStyle: `justify-self:start;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:6px;background:${TAG[n.type][0]};color:${TAG[n.type][1]}` }));
+
+    const resCats = RES_CATS.map(r => { const on = s.res === r.key; return { label: r.key, selected: String(on),
+      count: RES.filter(x => x.cat === r.key).length + " items",
+      pick: () => this.setState({ res: on ? null : r.key }),
+      img: bg(r.img, "position:absolute;inset:0"),
+      style: `position:relative;height:150px;border-radius:14px;overflow:hidden;border:0;padding:0;outline:${on ? "4px solid #90b410" : "none"};outline-offset:3px;opacity:${s.res && !on ? .6 : 1};transition:opacity .3s` }; });
+    const resources = RES.filter(r => !s.res || r.cat === s.res).slice(0, 6);
+
+    return {
+      tickRef: this.tickRef, lineRef: this.lineRef, lineWrapRef: this.lineWrapRef,
+      breaking: BREAKING[s.b],
+      nav, mega, megaOpen: !!s.mega, closeMega: () => this.setState({ mega: null }),
+      subscribed: s.subscribed, notSubscribed: !s.subscribed,
+      subscribe: e => { e.preventDefault(); this.setState({ subscribed: true }); },
+      tabs, tabCards, ideas, ideaBg, idea, programs, prog,
+      years, lineFill, chapter, benefits,
+      inquirySent: s.inquiry, inquiryOpen: !s.inquiry,
+      sendInquiry: e => { e.preventDefault(); this.setState({ inquiry: true }); },
+      logos: LOGOS, newsFilters, news, resCats, resources, insta: INSTA
+    };
+  }
+}
+</script>
+</body>
+</html>

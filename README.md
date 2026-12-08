@@ -1,0 +1,28 @@
+# Shnny.org homepage redesign
+
+Static preview site for the Supportive Housing Network of New York homepage redesign, published with GitHub Pages at <https://shnny-cgr1.github.io/>.
+
+## Pages
+
+| URL | Design |
+| --- | --- |
+| [`/`](https://shnny-cgr1.github.io/) (`index.html`) | v10 Inspiration (current homepage) |
+| [`/v7-kinetic.dc.html`](https://shnny-cgr1.github.io/v7-kinetic.dc.html) | v7 Kinetic |
+| [`/v8-open-door.dc.html`](https://shnny-cgr1.github.io/v8-open-door.dc.html) | v8 Open Door |
+| [`/v9-timeline.dc.html`](https://shnny-cgr1.github.io/v9-timeline.dc.html) | v9 Timeline |
+
+Each page is a design-canvas (`<x-dc>`) document rendered in the browser by `support.js`, which loads React 18 from unpkg. Nothing needs to be built.
+
+## Notes
+
+- `.nojekyll` turns off Jekyll on GitHub Pages so the `{{ … }}` template syntax in the pages is served untouched.
+- Photos are resized to 2560 px on the long edge (JPEG quality 80) from the original Unsplash downloads.
+- Every page carries `<meta name="robots" content="noindex, nofollow">` so this preview stays out of search results. Remove it if this becomes the production site.
+
+## Updating from a new design export
+
+1. Unzip the export somewhere outside this repo.
+2. Copy the `.dc.html` page over the matching file here (`SHNNY v10 Inspiration.dc.html` → `index.html`, and so on), plus `support.js`, `logos/` and any new images.
+3. In each page, delete the `<script src="./_runtime/open-from-disk.js" …>` tag (it only matters when opening files from disk) and keep the `<title>`, description and robots tags.
+4. Resize any new photos before committing.
+5. Run a local server to check (`python -m http.server`), then commit and push to `main`.
