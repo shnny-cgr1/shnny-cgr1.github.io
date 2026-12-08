@@ -4,17 +4,21 @@ Static preview site for the Supportive Housing Network of New York homepage rede
 
 ## Pages
 
-| URL | Design |
-| --- | --- |
-| [`/`](https://shnny-web-preview.cgr.one/) (`index.html`) | v10 Inspiration (current homepage) |
-| [`/v7-kinetic.dc.html`](https://shnny-web-preview.cgr.one/v7-kinetic.dc.html) | v7 Kinetic |
-| [`/v8-open-door.dc.html`](https://shnny-web-preview.cgr.one/v8-open-door.dc.html) | v8 Open Door |
-| [`/v9-timeline.dc.html`](https://shnny-web-preview.cgr.one/v9-timeline.dc.html) | v9 Timeline |
+| URL | File | Page |
+| --- | --- | --- |
+| [`/`](https://shnny-web-preview.cgr.one/) | `index.html` | Landing page linking to the four versions |
+| [`/kinetic`](https://shnny-web-preview.cgr.one/kinetic) | `kinetic.html` | v7 Kinetic |
+| [`/open-door`](https://shnny-web-preview.cgr.one/open-door) | `open-door.html` | v8 Open Door |
+| [`/timeline`](https://shnny-web-preview.cgr.one/timeline) | `timeline.html` | v9 Timeline |
+| [`/inspiration`](https://shnny-web-preview.cgr.one/inspiration) | `inspiration.html` | v10 Inspiration (latest) |
 
-Each page is a design-canvas (`<x-dc>`) document rendered in the browser by `support.js`, which loads React 18 from unpkg. Nothing needs to be built.
+GitHub Pages serves `name.html` at `/name`, which gives the short URLs. The old addresses (`/v7-kinetic.dc.html`, `/v8-open-door.dc.html`, `/v9-timeline.dc.html`) are small redirect pages to the new ones. `/` used to be v10 and is now the landing page.
+
+Each version page is a design-canvas (`<x-dc>`) document rendered in the browser by `support.js`, which loads React 18 from unpkg. Nothing needs to be built.
 
 ## Notes
 
+- **Landing page.** `index.html` is plain HTML and CSS in the WorldsFastest.com report style: navy `#0e2537`, panel `#24415d`, cream `#f5f3ee`, muted `#a3b1c2` and gold `#f2c014`, with Michroma for headings and version names and Inter for body text (both from Google Fonts). The cheetah and the zig-zag in `wfw/` were taken from a WorldsFastest.com report PDF. A short script makes the footer cheetah sprint along the footer line once when it scrolls into view; it stays still for visitors who prefer reduced motion.
 - `.nojekyll` turns off Jekyll on GitHub Pages so the `{{ … }}` template syntax in the pages is served untouched.
 - Photos are resized to 2560 px on the long edge (JPEG quality 80) from the original Unsplash downloads.
 - Every page carries `<meta name="robots" content="noindex, nofollow">` so this preview stays out of search results. Remove it if this becomes the production site.
@@ -24,9 +28,9 @@ Each page is a design-canvas (`<x-dc>`) document rendered in the browser by `sup
 ## Updating from a new design export
 
 1. Unzip the export somewhere outside this repo.
-2. Copy the `.dc.html` page over the matching file here (`SHNNY v10 Inspiration.dc.html` → `index.html`, and so on), plus `support.js`, `logos/` and any new images.
+2. Copy each `.dc.html` page over the matching file here (v7 → `kinetic.html`, v8 → `open-door.html`, v9 → `timeline.html`, v10 → `inspiration.html`; leave `index.html`, the landing page, alone), plus `support.js`, `logos/` and any new images. A new version needs a new card on the landing page.
 3. In each page, delete the `<script src="./_runtime/open-from-disk.js" …>` tag (it only matters when opening files from disk) and keep the `<title>`, description and robots tags.
 4. Re-apply the `componentDidUpdate` fix if the export still has `componentDidUpdate(_, prev)`. The runtime passes only `prevProps`, so `prev` is undefined and every update throws. Add `seenState = this.state;` after the `state = { … };` field, and start the method with `componentDidUpdate() { const prev = this.seenState; this.seenState = this.state; …`.
 5. Re-apply the phone layout and menu button. A fresh export won't have the `/* Phone layout */` and menu CSS, the classes on the markup, or the menu markup and script, so carry them over from the page it replaces (`git diff` shows what was added). If the export changes the header nav, update the menu panel's links to match.
 6. Resize any new photos before committing.
-7. Run a local server to check (`python -m http.server`) at phone and desktop widths, then commit and push to `main`.
+7. Run a local server to check (`python -m http.server`) at phone and desktop widths, then commit and push to `main`. That server doesn't do short URLs, so open `/kinetic.html` and so on locally.

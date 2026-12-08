@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHNNY v9 Timeline homepage</title>
+<meta name="description" content="The Supportive Housing Network of New York is the statewide membership association for nonprofit supportive housing providers.">
+<meta name="robots" content="noindex, nofollow">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#fff; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { color:#006eb3; text-decoration:none; }
+  a:hover { color:#b35900; }
+  @media (max-width:1100px) { .v9nav { display:none !important; } }
+  /* Menu button and panel for screens without room for the header nav */
+  html { scroll-padding-top:84px; }
+  .xmenubtn, .xmenu { display:none; }
+  @media (max-width:1100px) { .xmenubtn { display:flex; } .xmenu { display:block; } }
+  .xmenubtn { flex-direction:column; align-items:center; justify-content:center; gap:4px; width:44px; height:44px; flex-shrink:0; padding:0; border-radius:6px; border:1px solid #c8c8c8; background:#fff; color:#131313; }
+  .xmenubtn:hover { border-color:#006eb3; }
+  .xmenubtn span { display:block; width:18px; height:2px; border-radius:2px; background:currentColor; transition:transform .2s, opacity .2s; }
+  .xmenubtn[aria-expanded="true"] span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+  .xmenubtn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+  .xmenubtn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+  .xmenu { position:absolute; left:0; right:0; top:100%; background:#fff; border-top:1px solid #e5e5e5; border-bottom:1px solid #e5e5e5; box-shadow:0 24px 40px -24px rgba(19,19,19,.35); max-height:calc(100vh - 120px); overflow-y:auto; }
+  .xmenu a { display:block; padding:14px 0; font-size:20px; font-weight:600; color:#131313; border-bottom:1px solid #eee; }
+  .xmenu a:hover { color:#b35900; }
+  .xmenu a.xsub { padding:10px 0 10px 18px; font-size:16px; font-weight:500; color:#4a4a4a; }
+  .xmenu a.xcta { display:inline-block; margin-top:22px; padding:12px 22px; font-size:16px; color:#006eb3; border:1px solid #006eb3; border-radius:6px; }
+  .xmenu a.xcta:hover { background:#006eb3; color:#fff; }
+  @media (max-width:360px) { header .m-logo, header .v10logo { height:28px !important; } .xmenubtn { width:40px; height:40px; } }
+  /* Phone layout */
+  @media (max-width:760px) {
+    .m-px { padding-left:20px !important; padding-right:20px !important; }
+    .m-py { padding-top:64px !important; padding-bottom:64px !important; }
+    .m-1 { grid-template-columns:minmax(0,1fr) !important; }
+    .m-hide { display:none !important; }
+    .m-bar { gap:12px !important; }
+    .m-logo { height:34px !important; }
+    .m-gap { gap:36px !important; }
+    .m-logos { gap:16px 20px !important; }
+    .m-logos > * { width:130px !important; height:96px !important; }
+    .v9h1 { font-size:44px !important; }
+    .v9hist { gap:0 !important; }
+    .v9panel { height:auto !important; min-height:0 !important; display:grid !important; grid-template-columns:auto minmax(0,1fr); align-items:end; gap:10px 20px !important; padding:18px 0 14px; background:#3c3b3b; z-index:5; }
+    .v9panel > :first-child, .v9panel > :last-child { grid-column:1 / -1; }
+    .v9panel > :nth-child(2) > span { font-size:64px !important; }
+    .v9panel > :nth-child(3) { border-top:0 !important; padding-top:0 !important; }
+    .v9panel > :nth-child(3) > :first-child { font-size:34px !important; }
+    .v9panel > :nth-child(3) > :last-child { font-size:13px !important; }
+    .v9panel > :last-child { padding-top:4px !important; }
+    .v9chapters { padding:24px 0 64px !important; }
+    .v9chapters > article { min-height:60vh !important; }
+  }
+  @media (max-width:480px) { .s-hide { display:none !important; } }
+</style>
+</helmet>
+
+<div style="font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#131313;background:#fff;overflow-x:clip">
+
+  <header style="position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px)">
+    <div class="m-px m-bar" style="max-width:1400px;margin:0 auto;padding:0 48px;height:72px;display:flex;align-items:center;gap:32px">
+      <a href="#" style="display:flex;align-items:center;flex-shrink:0">
+        <img class="m-logo" src="./shnny-logo.png" alt="The Network — Supportive Housing Network of New York" style="height:40px;width:auto;display:block">
+      </a>
+      <nav class="v9nav" style="display:flex;gap:28px;align-items:center;margin-left:auto;white-space:nowrap">
+        <a href="#history" style="font-size:14.5px;font-weight:500;color:#3c3b3b">Our history</a>
+        <a href="#members" style="font-size:14.5px;font-weight:500;color:#3c3b3b">Members</a>
+        <a href="#" style="font-size:14.5px;font-weight:500;color:#3c3b3b">Policy</a>
+        <a href="#" style="font-size:14.5px;font-weight:500;color:#3c3b3b">Events</a>
+        <a href="#" style="font-size:14.5px;font-weight:500;color:#3c3b3b">Jobs</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center;flex-shrink:0;margin-left:auto;white-space:nowrap">
+        <a href="#" class="s-hide" style="font-size:14.5px;font-weight:600;color:#006eb3;padding:10px 16px;border-radius:6px;border:1px solid #c8c8c8" style-hover="border-color:#006eb3">Find housing</a>
+        <a href="#" style="font-size:14.5px;font-weight:600;color:#131313;background:#90b410;padding:11px 20px;border-radius:6px" style-hover="background:#abcb3a;color:#131313">Donate</a>
+        <button type="button" class="xmenubtn" ref="{{ menuBtnRef }}" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <nav class="xmenu" aria-label="Menu" onClick="{{ closeMenuOnLink }}">
+        <div class="m-px" style="max-width:1400px;margin:0 auto;padding:6px 48px 28px">
+          <a href="#history">Our history</a>
+          <a href="#members">Members</a>
+          <a href="#">Policy</a>
+          <a href="#">Events</a>
+          <a href="#">Jobs</a>
+          <a href="#" class="xcta">Find housing</a>
+        </div>
+      </nav>
+    </sc-if>
+  </header>
+
+  <section class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:96px 48px 104px">
+    <div class="m-1 m-gap" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:64px;align-items:end">
+      <h1 data-reveal="up" class="v9h1" style="font-family:'Gloock',Georgia,serif;font-weight:400;font-size:clamp(52px,6.8vw,104px);line-height:.98;letter-spacing:-.025em;color:#007dca;margin:0;text-wrap:balance">Thirty-eight years of building the way home.</h1>
+      <div data-reveal="up" data-delay="160" style="display:flex;flex-direction:column;gap:26px">
+        <p style="font-size:19px;line-height:1.6;color:#3c3b3b;margin:0;text-wrap:pretty">Since 1988 the Network has organized New York's supportive housing providers into one voice — and turned that voice into tens of thousands of homes.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#history" style="font-size:15px;font-weight:600;color:#131313;background:#90b410;padding:16px 26px;border-radius:6px" style-hover="background:#abcb3a;color:#131313">Walk the timeline ↓</a>
+          <a href="#members" style="font-size:15px;font-weight:600;color:#006eb3;padding:16px 24px;border-radius:6px;border:1px solid #006eb3" style-hover="background:#006eb3;color:#fff">Become a member</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:72px;height:2px;background:#e5e5e5;position:relative;overflow:hidden">
+      <div ref="{{ lineRef }}" style="position:absolute;inset:0;background:#cc6600;transform-origin:0 50%"></div>
+    </div>
+  </section>
+
+  <section id="history" style="background:#3c3b3b;color:#fff">
+    <div class="m-px m-1 v9hist" style="max-width:1400px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:80px">
+      <div class="v9panel" style="position:sticky;top:72px;height:calc(100vh - 72px);min-height:560px;display:flex;flex-direction:column;justify-content:center;gap:28px">
+        <span style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#abcb3a">How we got here</span>
+        <div style="overflow:hidden;padding-bottom:.06em">
+          <span ref="{{ yearRef }}" style="display:block;font-family:'Gloock',Georgia,serif;font-size:clamp(96px,11vw,180px);line-height:.9;letter-spacing:-.03em;color:#fff">{{ year }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px">
+          <span style="font-family:'Gloock',Georgia,serif;font-size:clamp(48px,4.8vw,72px);line-height:1;color:#abcb3a;font-variant-numeric:tabular-nums">{{ shown }}</span>
+          <span style="font-size:16px;color:#c8c8c8">{{ unit }}</span>
+        </div>
+        <div style="display:flex;gap:6px;padding-top:12px">
+          <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="6">
+            <button type="button" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="v9chapters" style="display:flex;flex-direction:column;padding:12vh 0">
+        <sc-for list="{{ chapters }}" as="c" hint-placeholder-count="6">
+          <article data-chapter="{{ c.idx }}" style="{{ c.style }}">
+            <div style="{{ c.imgStyle }}"></div>
+            <h3 style="font-family:'Gloock',Georgia,serif;font-weight:400;font-size:clamp(30px,2.8vw,42px);line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance">{{ c.title }}</h3>
+            <p style="font-size:17.5px;line-height:1.65;color:#e0e0e0;margin:0;max-width:34em;text-wrap:pretty">{{ c.body }}</p>
+          </article>
+        </sc-for>
+        <a href="#" style="align-self:flex-start;font-size:15px;font-weight:600;color:#131313;background:#90b410;padding:16px 26px;border-radius:6px;margin-top:8px" style-hover="background:#abcb3a;color:#131313">Join the campaign for the next agreement →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="members" class="m-px m-py" style="max-width:1400px;margin:0 auto;padding:112px 48px 104px">
+    <div class="m-1 m-gap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:64px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <span data-reveal="up" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#5e7a00">Our members</span>
+        <h2 data-reveal="up" data-delay="100" style="font-family:'Gloock',Georgia,serif;font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.04;letter-spacing:-.02em;color:#007dca;margin:0;text-wrap:balance">Every chapter was written by them.</h2>
+        <p data-reveal="up" data-delay="200" style="font-size:17px;line-height:1.62;color:#4a4a4a;margin:0;max-width:30em">200+ nonprofits — from single-building operators upstate to citywide developers — build, own and staff the housing.</p>
+        <a data-reveal="up" data-delay="300" href="#" style="font-size:15px;font-weight:600;color:#006eb3;padding-bottom:4px;border-bottom:2px solid #cc6600;align-self:flex-start;margin-top:6px" style-hover="color:#b35900">Browse the member directory →</a>
+      </div>
+      <div class="m-logos" style="display:flex;flex-wrap:wrap;justify-content:center;gap:22px 26px">
+        <sc-for list="{{ logos }}" as="l" hint-placeholder-count="11">
+          <div data-reveal="up" data-delay="{{ l.delay }}" style="width:160px;height:120px;display:flex;align-items:center;justify-content:center">
+            <img src="{{ l.src }}" alt="{{ l.name }}" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#3c3b3b;color:#e0e0e0">
+    <div class="m-px" style="max-width:1400px;margin:0 auto;padding:56px 48px 28px;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:26em">
+        <img src="./shnny-logo.png" alt="The Network" style="height:44px;width:auto;align-self:flex-start;filter:brightness(0) invert(1)">
+        <p style="font-size:14px;line-height:1.6;color:#c8c8c8;margin:0">Supportive Housing Network of New York — representing over 200 nonprofits that develop and operate supportive housing.</p>
+      </div>
+      <nav style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+        <a href="#" style="font-size:15px;color:#c8c8c8" style-hover="color:#abcb3a">Tenant stories</a>
+        <a href="#" style="font-size:15px;color:#c8c8c8" style-hover="color:#abcb3a">Member directory</a>
+        <a href="#" style="font-size:15px;color:#c8c8c8" style-hover="color:#abcb3a">Jobs</a>
+        <a href="#" style="font-size:15px;color:#c8c8c8" style-hover="color:#abcb3a">Events</a>
+        <a href="#" style="font-size:15px;color:#c8c8c8" style-hover="color:#abcb3a">Contact</a>
+      </nav>
+    </div>
+    <div class="m-px" style="max-width:1400px;margin:0 auto;padding:20px 48px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <span style="font-size:13px;color:#b0b0b0">Copyright ©2026, Supportive Housing Network of New York</span>
+      <span style="font-size:13px;color:#b0b0b0">Timeline dates and figures to be confirmed by the Network</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400}}">
+const CH = [
+  { year: "1988", num: 1, unit: "shared voice for providers", img: "./jimmy-dean-qngdf0kggb4-unsplash-mshxa0d7-mq3t.jpg",
+    title: "Providers find one voice",
+    body: "A small group of nonprofit housing providers form the Network to speak for supportive housing in City Hall and Albany." },
+  { year: "1990", num: 3600, unit: "units in the first NY/NY Agreement", img: "./brooke-cagle-g1kr4ozfoac-unsplash-mshxbg3w-duxu.jpg",
+    title: "New York, New York",
+    body: "The first City–State agreement commits to supportive housing for homeless New Yorkers with serious mental illness — a model the country would go on to copy." },
+  { year: "2005", num: 9000, unit: "units under NY/NY III", img: "./jimmy-dean-qngdf0kggb4-unsplash-mshxh7bq-cnjq.jpg",
+    title: "Widening the door",
+    body: "The third agreement extends eligibility to families, young adults aging out of foster care, and people in recovery." },
+  { year: "2016", num: 35000, unit: "units committed by City and State", img: "./john-moeses-bauan-6ner152cc6c-unsplash-mshxogln-xl3w.jpg",
+    title: "The 35,000-unit campaign",
+    body: "After a coalition campaign of hundreds of organizations, NYC 15/15 and the Empire State Supportive Housing Initiative pledge 35,000 new homes over fifteen years." },
+  { year: "Today", num: 62000, unit: "New Yorkers living in supportive housing", img: "./jimmy-dean-qngdf0kggb4-unsplash-mshxhtcm-aeq2.jpg",
+    title: "The next agreement",
+    body: "Demand still outpaces supply. The Network and its members are pushing for the commitments that will carry New York into its next chapter." }
+];
+const LOGOS = [
+  ["breaking-ground.svg","Breaking Ground"],["camba.png","CAMBA"],["comunilife.svg","Comunilife"],
+  ["covenant-house-ny.png","Covenant House New York"],["fortune-society.png","The Fortune Society"],
+  ["goddard-riverside.svg","Goddard Riverside"],["help-usa.png","HELP USA"],["housing-works.png","Housing Works"],
+  ["jericho-project.png","Jericho Project"],["new-destiny-housing.svg","New Destiny Housing"],
+  ["samaritan-daytop-village.webp","Samaritan Daytop Village"]
+].map(([f, name], i) => ({ src: "./logos/" + f, name, delay: String(i * 60) }));
+
+class Component extends DCLogic {
+  state = { a: 0, shown: CH[0].num, menu: false };
+  // The dc runtime calls componentDidUpdate with prevProps only, so keep our own previous-state snapshot.
+  seenState = this.state;
+  // Menu button for screens without room for the header nav (added after export; see README).
+  menuBtnRef = React.createRef();
+  toggleMenu = () => this.setState({ menu: !this.state.menu });
+  closeMenuOnLink = e => { if (e.target.closest("a")) this.setState({ menu: false }); };
+  menuMount() {
+    this.onMenuKey = e => {
+      if (e.key !== "Escape" || !this.state.menu) return;
+      this.setState({ menu: false });
+      this.menuBtnRef.current && this.menuBtnRef.current.focus();
+    };
+    this.onMenuClick = e => { if (this.state.menu && !e.target.closest("header")) this.setState({ menu: false }); };
+    document.addEventListener("keydown", this.onMenuKey);
+    document.addEventListener("click", this.onMenuClick);
+  }
+  menuUnmount() {
+    document.removeEventListener("keydown", this.onMenuKey);
+    document.removeEventListener("click", this.onMenuClick);
+  }
+  yearRef = React.createRef(); lineRef = React.createRef();
+
+  componentDidMount() {
+    this.menuMount();
+    this.rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.setupMotion();
+    if (this.lineRef.current && !this.rm)
+      this.lineRef.current.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 1800, delay: 300, easing: "cubic-bezier(.6,0,.2,1)", fill: "backwards" });
+    this.cio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) this.setState({ a: +e.target.dataset.chapter });
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    document.querySelectorAll("[data-chapter]").forEach(el => this.cio.observe(el));
+  }
+  componentWillUnmount() { this.menuUnmount(); this.io && this.io.disconnect(); this.cio && this.cio.disconnect(); cancelAnimationFrame(this.nr); }
+  componentDidUpdate() {
+    const prev = this.seenState;
+    this.seenState = this.state;
+    if (prev.a === this.state.a) return;
+    if (this.yearRef.current && !this.rm)
+      this.yearRef.current.animate([{ transform: "translateY(100%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" });
+    const from = this.state.shown, to = CH[this.state.a].num, t0 = performance.now(), dur = this.rm ? 1 : 1200;
+    cancelAnimationFrame(this.nr);
+    const f = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      this.setState({ shown: Math.round(from + (to - from) * e) }); if (p < 1) this.nr = requestAnimationFrame(f); };
+    this.nr = requestAnimationFrame(f);
+  }
+  go(i) {
+    const el = document.querySelector(`[data-chapter="${i}"]`); if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3;
+    window.scrollTo({ top: y, behavior: this.rm ? "auto" : "smooth" });
+  }
+  setupMotion() {
+    if (this.rm) return;
+    const els = [...document.querySelectorAll("[data-reveal]")];
+    els.forEach(el => {
+      const d = +(el.dataset.delay || 0);
+      el.style.opacity = "0"; el.style.transform = "translateY(36px)";
+      el.style.transition = `opacity 1s cubic-bezier(.2,.7,.2,1) ${d}ms, transform 1.1s cubic-bezier(.2,.7,.2,1) ${d}ms`;
+    });
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.style.opacity = "1"; e.target.style.transform = "none"; this.io.unobserve(e.target);
+    }), { threshold: 0.12 });
+    els.forEach(el => this.io.observe(el));
+  }
+  renderVals() {
+    const a = this.state.a, c = CH[a];
+    return {
+      menuBtnRef: this.menuBtnRef, toggleMenu: this.toggleMenu, closeMenuOnLink: this.closeMenuOnLink,
+      menuOpen: !!this.state.menu, menuExpanded: String(!!this.state.menu),
+      yearRef: this.yearRef, lineRef: this.lineRef,
+      year: c.year, unit: c.unit, shown: this.state.shown.toLocaleString(),
+      ticks: CH.map((x, i) => ({
+        label: x.year, go: () => this.go(i),
+        style: { flex: 1, padding: "10px 0 0", border: 0, borderTop: `3px solid ${i <= a ? "#abcb3a" : "rgba(255,255,255,.2)"}`,
+          background: "transparent", color: i === a ? "#fff" : "#b0b0b0", font: "600 13px 'Schibsted Grotesk',sans-serif",
+          textAlign: "left", cursor: "pointer", transition: "all .4s" }
+      })),
+      chapters: CH.map((x, i) => ({
+        idx: String(i), title: x.title, body: x.body, imgStyle: { aspectRatio: "16/10", borderRadius: "6px", background: `url('${x.img}') center/cover #4a4a4a` },
+        style: { minHeight: "78vh", display: "flex", flexDirection: "column", justifyContent: "center", gap: "22px",
+          opacity: i === a ? 1 : 0.28, transition: "opacity .6s" }
+      })),
+      logos: LOGOS
+    };
+  }
+}
+</script>
+</body>
+</html>
